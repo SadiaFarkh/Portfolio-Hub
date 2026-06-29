@@ -1,0 +1,4406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceHub - Premium Local Services Marketplace</title>
+  
+  <!-- Meta Tags for SEO -->
+  <meta name="description" content="Find trusted local professionals for home repair, cleaning, tutoring, and more. Instant booking, verified reviews, and secure payments on ServiceHub.">
+  <meta property="og:title" content="ServiceHub - Premium Local Services Marketplace">
+  <meta property="og:description" content="Book expert electricians, plumbers, painters, and tutors near you in Lahore, Karachi, and Islamabad.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800">
+  <meta property="og:type" content="website">
+  
+  <!-- CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ShadCN UI - Zinc Palette Design System */
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 240 10% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 3.9%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 240 10% 3.9%;
+      --primary: 240 5.9% 10%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 240 4.8% 95.9%;
+      --secondary-foreground: 240 5.9% 10%;
+      --muted: 240 4.8% 95.9%;
+      --muted-foreground: 240 3.8% 46.1%;
+      --accent: 240 4.8% 95.9%;
+      --accent-foreground: 240 5.9% 10%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 5.9% 90%;
+      --input: 240 5.9% 90%;
+      --ring: 240 5.9% 10%;
+      --radius: 0.5rem;
+      --success: 142.1 76.2% 36.3%;
+      --success-foreground: 355.6 100% 97.3%;
+      --warning: 37.9 90.2% 49.8%;
+      --warning-foreground: 0 0% 9%;
+
+      /* Brand specific variables */
+      --brand: 221.2 83.2% 53.3%;
+      --brand-foreground: 210 40% 98%;
+
+      /* Direct colors for HTML inline style compatibility */
+      --bg-main: hsl(var(--background));
+      --bg-card: hsl(var(--card));
+      --text-main: hsl(var(--foreground));
+      --text-muted: hsl(var(--muted-foreground));
+      --border-color: hsl(var(--border));
+      --accent-color: hsl(var(--brand));
+      --accent-hover: hsl(var(--primary));
+
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --transition-fast: all 0.15s ease;
+      --transition-normal: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --background: 240 10% 3.9%;
+      --foreground: 0 0% 98%;
+      --card: 240 10% 3.9%;
+      --card-foreground: 0 0% 98%;
+      --popover: 240 10% 3.9%;
+      --popover-foreground: 0 0% 98%;
+      --primary: 0 0% 98%;
+      --primary-foreground: 240 5.9% 10%;
+      --secondary: 240 3.7% 15.9%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 240 3.7% 15.9%;
+      --muted-foreground: 240 5% 64.9%;
+      --accent: 240 3.7% 15.9%;
+      --accent-foreground: 0 0% 98%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 240 3.7% 15.9%;
+      --input: 240 3.7% 15.9%;
+      --ring: 240 4.9% 83.9%;
+      --success: 142.1 70.6% 45.3%;
+      --success-foreground: 144 61% 92%;
+      --warning: 37.9 90.2% 49.8%;
+      --warning-foreground: 0 0% 9%;
+      --brand: 217.2 91.2% 59.8%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+      letter-spacing: -0.015em;
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: hsl(var(--border));
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: hsl(var(--muted-foreground) / 0.5);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ShadCN Button Components */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border: 1px solid transparent;
+      text-decoration: none;
+      user-select: none;
+      outline: none;
+    }
+    .btn:focus-visible {
+      outline: 2px solid hsl(var(--ring));
+      outline-offset: 2px;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+    }
+    .btn-primary:hover {
+      background-color: hsl(var(--primary) / 0.9);
+    }
+
+    .btn-secondary {
+      background-color: hsl(var(--secondary));
+      color: hsl(var(--secondary-foreground));
+      border-color: transparent;
+    }
+    .btn-secondary:hover {
+      background-color: hsl(var(--secondary) / 0.8);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: hsl(var(--border));
+      color: hsl(var(--foreground));
+    }
+    .btn-outline:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: hsl(var(--foreground));
+      border: none;
+    }
+    .btn-ghost:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+
+    .btn-danger {
+      background-color: hsl(var(--destructive));
+      color: hsl(var(--destructive-foreground));
+    }
+    .btn-danger:hover {
+      background-color: hsl(var(--destructive) / 0.9);
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      border-radius: var(--radius);
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    /* ShadCN Floating Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: hsl(var(--background) / 0.8);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid hsl(var(--border));
+      transition: var(--transition-fast);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 3.5rem;
+    }
+    .logo {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: hsl(var(--foreground));
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      letter-spacing: -0.03em;
+    }
+    .logo i {
+      color: hsl(var(--brand));
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-link {
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: var(--transition-fast);
+      cursor: pointer;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: hsl(var(--foreground));
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: hsl(var(--primary));
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-badge-btn {
+      position: relative;
+      background: none;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      transition: var(--transition-fast);
+    }
+    .nav-badge-btn:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+    .nav-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      font-size: 0.65rem;
+      height: 1.125rem;
+      min-width: 1.125rem;
+      padding: 0 4px;
+      border-radius: 9999px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid hsl(var(--background));
+    }
+
+    /* ShadCN Segmented Controls / Tabs Trigger */
+    .role-select-container {
+      display: flex;
+      align-items: center;
+      background-color: hsl(var(--muted));
+      border-radius: var(--radius);
+      padding: 0.25rem;
+      gap: 0.125rem;
+    }
+    .role-btn {
+      padding: 0.25rem 0.75rem;
+      border-radius: calc(var(--radius) - 0.25rem);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: hsl(var(--muted-foreground));
+      transition: var(--transition-fast);
+    }
+    .role-btn.active {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    .theme-toggle-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: var(--transition-fast);
+    }
+    .theme-toggle-btn:hover {
+      background-color: hsl(var(--accent));
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 2.25rem;
+      height: 2.25rem;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn var(--transition-fast);
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Hero Layout (Clean & Minimalist) */
+    .hero {
+      position: relative;
+      padding: 5rem 0 4rem;
+      text-align: center;
+      border-bottom: 1px solid hsl(var(--border));
+      margin-bottom: 3rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      background-color: hsl(var(--muted));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--muted-foreground));
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.04em;
+      color: hsl(var(--foreground));
+    }
+    .hero h1 span {
+      color: hsl(var(--brand));
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: hsl(var(--muted-foreground));
+      max-width: 38rem;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* Search Bar with Input Styling */
+    .search-box-container {
+      max-width: 48rem;
+      margin: 0 auto 2.5rem;
+      background-color: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .search-input-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-right: 1px solid hsl(var(--border));
+      min-width: 11.25rem;
+    }
+    .search-input-group:last-of-type {
+      border-right: none;
+    }
+    .search-input-group i {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+    }
+    .search-input-group input, .search-input-group select {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      color: hsl(var(--foreground));
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .search-input-group select {
+      cursor: pointer;
+    }
+    .search-input-group select option {
+      background-color: hsl(var(--card));
+      color: hsl(var(--card-foreground));
+    }
+
+    .popular-tags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .popular-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      background-color: hsl(var(--secondary));
+      border: 1px solid transparent;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .popular-tag:hover {
+      background-color: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+      border-color: hsl(var(--border));
+    }
+
+    /* Popular Categories Layout */
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 2.5rem;
+      font-size: 0.875rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+    .category-card {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .category-card:hover {
+      background-color: hsl(var(--accent));
+      border-color: hsl(var(--muted-foreground) / 0.4);
+    }
+    .category-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      background-color: hsl(var(--secondary));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: hsl(var(--foreground));
+      font-size: 1.25rem;
+      transition: var(--transition-fast);
+    }
+    .category-card:hover .category-icon {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+    }
+    .category-card h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .category-card span {
+      font-size: 0.75rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* Stats Grid */
+    .stats-section {
+      background-color: hsl(var(--secondary));
+      border: 1px solid hsl(var(--border));
+      padding: 3rem 0;
+      border-radius: var(--radius);
+      margin-bottom: 4rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 2.5rem;
+      text-align: center;
+    }
+    .stat-item h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: hsl(var(--foreground));
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.04em;
+    }
+    .stat-item p {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Provider Cards - Clean Modern Borders & Grid */
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+      gap: 1.5rem;
+    }
+    .provider-card {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition-fast);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .provider-card:hover {
+      border-color: hsl(var(--muted-foreground) / 0.4);
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+    }
+    .featured-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background-color: hsl(var(--foreground));
+      color: hsl(var(--background));
+      padding: 0.2rem 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 0.25rem;
+      z-index: 2;
+      letter-spacing: 0.05em;
+    }
+    .favorite-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background-color: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      z-index: 2;
+      transition: var(--transition-fast);
+    }
+    .favorite-btn:hover {
+      color: hsl(var(--destructive));
+      border-color: hsl(var(--destructive) / 0.5);
+      background-color: hsl(var(--destructive) / 0.05);
+    }
+    .favorite-btn.active {
+      color: hsl(var(--destructive));
+      background-color: hsl(var(--destructive) / 0.1);
+      border-color: transparent;
+    }
+
+    .provider-cover {
+      height: 5.5rem;
+      background-color: hsl(var(--muted));
+      border-bottom: 1px solid hsl(var(--border));
+      position: relative;
+    }
+    .provider-card-inner {
+      padding: 0 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      margin-top: -2.5rem;
+    }
+    .provider-avatar-container {
+      position: relative;
+      width: 4.5rem;
+      height: 4.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .provider-avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      border: 4px solid hsl(var(--background));
+      object-fit: cover;
+    }
+    .status-indicator {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      border: 2px solid hsl(var(--background));
+      position: absolute;
+      bottom: 0.125rem;
+      right: 0.125rem;
+    }
+    .status-online { background-color: hsl(var(--success)); }
+    .status-offline { background-color: hsl(var(--muted-foreground) / 0.6); }
+
+    .provider-info h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: hsl(var(--foreground));
+    }
+    .verified-badge {
+      color: hsl(var(--brand));
+      font-size: 0.875rem;
+    }
+    .provider-category {
+      font-size: 0.68rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .provider-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .star-icon { color: hsl(var(--warning)); }
+    
+    .provider-details-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid hsl(var(--border));
+      border-bottom: 1px solid hsl(var(--border));
+      padding: 0.6rem 0;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+    }
+    .provider-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+    .provider-detail-label {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+    .provider-detail-value {
+      font-weight: 700;
+      color: hsl(var(--foreground));
+    }
+    .provider-bio {
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .provider-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Advanced Search Layout */
+    .search-layout {
+      display: grid;
+      grid-template-columns: 16rem 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .filter-sidebar {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      position: sticky;
+      top: 5rem;
+      height: fit-content;
+    }
+    .filter-group {
+      margin-bottom: 1.5rem;
+    }
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+    .filter-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: hsl(var(--muted-foreground));
+      display: block;
+    }
+    .filter-group input[type="text"], .filter-group select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid hsl(var(--border));
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      border-radius: var(--radius);
+      outline: none;
+      font-size: 0.8125rem;
+    }
+    .filter-group input[type="text"]:focus, .filter-group select:focus {
+      border-color: hsl(var(--ring));
+    }
+    .price-range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      color: hsl(var(--muted-foreground));
+    }
+    .price-slider {
+      width: 100%;
+      accent-color: hsl(var(--primary));
+      cursor: pointer;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .results-count {
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+
+    /* Map Section Mockup */
+    .map-container-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .map-section {
+      height: 20rem;
+      border-radius: var(--radius);
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .simulated-map {
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(hsl(var(--border)) 1px, transparent 0);
+      background-size: 16px 16px;
+      position: relative;
+      background-color: hsl(var(--background));
+    }
+    .map-pin {
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      color: hsl(var(--brand));
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      animation: bounce 2s infinite;
+      transition: var(--transition-fast);
+    }
+    .map-pin:hover {
+      color: hsl(var(--foreground));
+      transform: scale(1.15);
+    }
+    .map-pin-label {
+      position: absolute;
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      top: -1.5rem;
+      white-space: nowrap;
+      display: none;
+    }
+    .map-pin:hover .map-pin-label {
+      display: block;
+    }
+
+    /* Detail Modal Components */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(9, 9, 11, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-fast);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-container {
+      background-color: hsl(var(--card));
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      width: 90%;
+      max-width: 58rem;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      transform: scale(0.98);
+      transition: var(--transition-fast);
+    }
+    .modal-overlay.active .modal-container {
+      transform: scale(1);
+    }
+    .modal-header-banner {
+      height: 8rem;
+      background-color: hsl(var(--muted));
+      border-bottom: 1px solid hsl(var(--border));
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: var(--transition-fast);
+    }
+    .modal-close-btn:hover {
+      background-color: hsl(var(--accent));
+    }
+    .modal-profile-header {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: -3.5rem;
+      padding: 0 1.5rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .modal-avatar {
+      width: 7rem;
+      height: 7rem;
+      border-radius: 50%;
+      border: 5px solid hsl(var(--background));
+      object-fit: cover;
+    }
+    .modal-header-info {
+      flex: 1;
+      padding-bottom: 0.5rem;
+    }
+    .modal-header-info h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 20rem;
+      gap: 2rem;
+      padding: 1.5rem;
+    }
+
+    /* ShadCN Tab Navigation Replica */
+    .modal-tabs, .tabs-list {
+      display: flex;
+      background-color: hsl(var(--muted));
+      border-radius: var(--radius);
+      padding: 0.25rem;
+      gap: 0.125rem;
+      border-bottom: none;
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+    .modal-tab-btn {
+      background: none;
+      border: none;
+      padding: 0.35rem 1rem;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      border-radius: calc(var(--radius) - 0.25rem);
+      transition: var(--transition-fast);
+    }
+    .modal-tab-btn:hover {
+      color: hsl(var(--foreground));
+    }
+    .modal-tab-btn.active {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .modal-tab-btn.active::after {
+      display: none;
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .skills-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .skill-badge {
+      background-color: hsl(var(--secondary));
+      border: 1px solid transparent;
+      color: hsl(var(--secondary-foreground));
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* Portfolio Items */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: 1rem;
+    }
+    .portfolio-item {
+      height: 8rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid hsl(var(--border));
+      transition: var(--transition-fast);
+    }
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-fast);
+    }
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Sidebar Booking Form styling */
+    .booking-sidebar-card {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      position: sticky;
+      top: 1.5rem;
+    }
+    .booking-price-header {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      letter-spacing: -0.03em;
+    }
+    .booking-price-unit {
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      font-weight: 500;
+    }
+    .booking-form-group {
+      margin-bottom: 1rem;
+    }
+    .booking-form-group label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 0.35rem;
+    }
+    .booking-form-group input, .booking-form-group textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-size: 0.8125rem;
+      outline: none;
+    }
+    .booking-form-group input:focus, .booking-form-group textarea:focus {
+      border-color: hsl(var(--ring));
+    }
+    .booking-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      margin-bottom: 0.5rem;
+      color: hsl(var(--muted-foreground));
+    }
+    .booking-summary-total {
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-top: 1px solid hsl(var(--border));
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+      color: hsl(var(--foreground));
+    }
+
+    /* Review Layouts */
+    .review-item {
+      border-bottom: 1px solid hsl(var(--border));
+      padding: 1.25rem 0;
+    }
+    .review-item:last-child {
+      border-bottom: none;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+    .review-reviewer {
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+    .review-date {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.75rem;
+    }
+    .review-rating {
+      color: hsl(var(--warning));
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .review-comment {
+      font-size: 0.8125rem;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.55;
+    }
+
+    /* Review Form input */
+    .add-review-form {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid hsl(var(--border));
+    }
+    .star-rating-select {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      color: hsl(var(--muted-foreground) / 0.4);
+    }
+    .star-rating-select i {
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .star-rating-select i.active {
+      color: hsl(var(--warning));
+    }
+
+    /* Dashboards General Layout */
+    .dashboard-layout {
+      margin-top: 1.5rem;
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .dashboard-title-area h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .dashboard-title-area p {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+    }
+
+    .dashboard-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .dashboard-stat-card {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .dashboard-stat-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      color: #fff;
+    }
+    .bg-icon-blue { background-color: hsl(var(--brand)); }
+    .bg-icon-green { background-color: hsl(var(--success)); }
+    .bg-icon-orange { background-color: hsl(var(--warning)); color: hsl(var(--warning-foreground)); }
+    .bg-icon-red { background-color: hsl(var(--destructive)); }
+
+    .dashboard-stat-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .dashboard-stat-info p {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dashboard-content-split {
+      display: grid;
+      grid-template-columns: 1fr 21.25rem;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 991px) {
+      .dashboard-content-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dashboard-card-table {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .dashboard-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: hsl(var(--foreground));
+    }
+
+    /* Clean ShadCN Data Table Component styling */
+    .data-table-container {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th, .data-table td {
+      padding: 0.75rem 1rem;
+      font-size: 0.8125rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .data-table th {
+      font-weight: 600;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      background-color: hsl(var(--muted) / 0.4);
+    }
+    .data-table tr:hover td {
+      background-color: hsl(var(--muted) / 0.2);
+    }
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .status-pending { background-color: hsl(var(--warning) / 0.15); color: hsl(var(--warning)); }
+    .status-approved { background-color: hsl(var(--brand) / 0.15); color: hsl(var(--brand)); }
+    .status-completed { background-color: hsl(var(--success) / 0.15); color: hsl(var(--success)); }
+    .status-cancelled { background-color: hsl(var(--destructive) / 0.15); color: hsl(var(--destructive)); }
+
+    /* ShadCN simulated Chat Window components */
+    .chat-container {
+      display: grid;
+      grid-template-columns: 16.25rem 1fr;
+      height: 30rem;
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .chat-sidebar {
+      border-right: 1px solid hsl(var(--border));
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .chat-search-bar {
+      padding: 0.75rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .chat-search-bar input {
+      width: 100%;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      outline: none;
+      font-size: 0.75rem;
+    }
+    .chat-list {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+    .chat-list-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      cursor: pointer;
+      border-bottom: 1px solid hsl(var(--border));
+      transition: var(--transition-fast);
+    }
+    .chat-list-item:hover, .chat-list-item.active {
+      background-color: hsl(var(--accent));
+    }
+    .chat-list-avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .chat-list-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .chat-list-name {
+      font-weight: 600;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-list-lastmsg {
+      font-size: 0.75rem;
+      color: hsl(var(--muted-foreground));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-list-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+    .chat-list-time {
+      font-size: 0.65rem;
+      color: hsl(var(--muted-foreground));
+    }
+    .chat-unread-badge {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.35rem;
+      border-radius: 9999px;
+    }
+
+    .chat-window {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background-color: hsl(var(--muted) / 0.1);
+    }
+    .chat-header {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid hsl(var(--border));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: hsl(var(--card));
+    }
+    .chat-header-user {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .chat-header-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .chat-header-status {
+      font-size: 0.68rem;
+      color: hsl(var(--success));
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .chat-header-status::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background-color: hsl(var(--success));
+      border-radius: 50%;
+    }
+
+    .chat-messages {
+      flex-grow: 1;
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .chat-bubble {
+      max-width: 65%;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      position: relative;
+    }
+    .chat-bubble-received {
+      background-color: hsl(var(--card));
+      color: hsl(var(--card-foreground));
+      align-self: flex-start;
+      border: 1px solid hsl(var(--border));
+    }
+    .chat-bubble-sent {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      align-self: flex-end;
+    }
+    .chat-msg-time {
+      font-size: 0.625rem;
+      color: hsl(var(--muted-foreground));
+      margin-top: 0.25rem;
+      display: block;
+      text-align: right;
+    }
+    .chat-bubble-sent .chat-msg-time {
+      color: hsl(var(--primary-foreground) / 0.7);
+    }
+    .chat-typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      align-self: flex-start;
+      color: hsl(var(--muted-foreground));
+    }
+    .chat-typing-dots {
+      display: flex;
+      gap: 1.5px;
+    }
+    .chat-typing-dot {
+      width: 3px;
+      height: 3px;
+      background-color: hsl(var(--muted-foreground));
+      border-radius: 50%;
+      animation: dotPulse 1.2s infinite;
+    }
+    .chat-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .chat-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    .chat-input-area {
+      padding: 1rem;
+      border-top: 1px solid hsl(var(--border));
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      background-color: hsl(var(--card));
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      outline: none;
+      font-size: 0.8125rem;
+    }
+
+    /* Top Selector Bar for Mock State Swaps */
+    .provider-selector-bar {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .provider-selector-bar select {
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      outline: none;
+      font-weight: 500;
+    }
+
+    /* Admin controls */
+    .admin-verification-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid hsl(var(--border));
+      padding: 1rem 0;
+    }
+    .admin-verification-card:last-child {
+      border-bottom: none;
+    }
+    .verification-provider-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .verification-provider-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .verification-provider-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .verification-provider-category {
+      font-size: 0.68rem;
+      color: hsl(var(--brand));
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .verification-documents {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+    .verification-doc-link {
+      font-size: 0.68rem;
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .verification-doc-link:hover {
+      color: hsl(var(--foreground));
+    }
+
+    /* Toast Notification Elements (Modern ShadCN Toast) */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 20rem;
+      width: 100%;
+    }
+    .toast-card {
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      animation: slideInRight 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-icon {
+      font-size: 1rem;
+      color: hsl(var(--foreground));
+    }
+    .toast-content h4 {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 0.125rem;
+      color: hsl(var(--foreground));
+    }
+    .toast-content p {
+      font-size: 0.75rem;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.4;
+    }
+    .toast-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: hsl(var(--muted-foreground));
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .toast-close:hover {
+      color: hsl(var(--foreground));
+    }
+
+    /* Skeleton Loading Effects */
+    .skeleton {
+      background: linear-gradient(90deg, hsl(var(--border)) 25%, hsl(var(--muted)) 50%, hsl(var(--border)) 75%);
+      background-size: 200% 100%;
+      animation: loading-pulse 1.5s infinite;
+      border-radius: var(--radius);
+    }
+    .skeleton-avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+    }
+    .skeleton-text {
+      height: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .skeleton-title {
+      height: 1.125rem;
+      width: 60%;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Empty State Displays */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .empty-state-icon {
+      font-size: 2rem;
+      color: hsl(var(--muted-foreground) / 0.5);
+      margin-bottom: 1rem;
+    }
+    .empty-state-text {
+      color: hsl(var(--muted-foreground));
+      font-size: 0.875rem;
+    }
+
+    /* Minimalist Dark Footer */
+    .footer {
+      background-color: hsl(var(--background));
+      border-top: 1px solid hsl(var(--border));
+      color: hsl(var(--muted-foreground));
+      padding: 4rem 0 2rem;
+      margin-top: 5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-logo {
+      color: hsl(var(--foreground));
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+    .footer-logo i {
+      color: hsl(var(--brand));
+    }
+    .footer-desc {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+    .footer-col h4 {
+      color: hsl(var(--foreground));
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.75rem;
+    }
+    .footer-col ul li a {
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      font-size: 0.8125rem;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+    .footer-col ul li a:hover {
+      color: hsl(var(--foreground));
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .footer-social-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+    .footer-social-btn:hover {
+      background-color: hsl(var(--accent));
+      transform: translateY(-1px);
+    }
+    .footer-bottom {
+      border-top: 1px solid hsl(var(--border));
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    /* Notifications Dropdown (Popover Component Look) */
+    .notifications-dropdown {
+      position: absolute;
+      top: 3rem;
+      right: 0;
+      background-color: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      width: 20rem;
+      max-height: 25rem;
+      overflow-y: auto;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      z-index: 105;
+      display: none;
+      animation: fadeIn 0.15s ease-out;
+    }
+    .notifications-dropdown.active {
+      display: block;
+    }
+    .dropdown-header {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      border-bottom: 1px solid hsl(var(--border));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+    }
+    .dropdown-item {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid hsl(var(--border));
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .dropdown-item:hover {
+      background-color: hsl(var(--accent));
+    }
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+    .dropdown-item-content h5 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.125rem;
+    }
+    .dropdown-item-content p {
+      font-size: 0.75rem;
+      color: hsl(var(--muted-foreground));
+      line-height: 1.4;
+    }
+    .dropdown-item-content span {
+      font-size: 0.65rem;
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* Keyframes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+    @keyframes loading-pulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 3.5rem;
+        left: 0;
+        right: 0;
+        background-color: hsl(var(--card));
+        border-bottom: 1px solid hsl(var(--border));
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 1rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .search-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar {
+        position: static;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="logo" id="nav-logo" onclick="switchView('landing')">
+        <i class="fa-solid fa-house-laptop"></i> ServiceHub
+      </div>
+      
+      <nav class="nav-links" id="navbar-links">
+        <a class="nav-link active" onclick="switchView('landing')">Home</a>
+        <a class="nav-link" onclick="switchView('browse')">Find Services</a>
+        <a class="nav-link" onclick="switchView('dashboard')">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Role selection -->
+        <div class="role-select-container">
+          <button class="role-btn active" onclick="setUserRole('customer')" id="role-cust-btn">Customer</button>
+          <button class="role-btn" onclick="setUserRole('provider')" id="role-prov-btn">Provider</button>
+          <button class="role-btn" onclick="setUserRole('admin')" id="role-adm-btn">Admin</button>
+        </div>
+
+        <!-- Favorites button -->
+        <button class="nav-badge-btn" onclick="switchView('dashboard', 'favs')">
+          <i class="fa-solid fa-heart"></i>
+          <span class="nav-badge" id="fav-count-badge">0</span>
+        </button>
+
+        <!-- Notifications button -->
+        <div style="position: relative;">
+          <button class="nav-badge-btn" id="notif-dropdown-btn">
+            <i class="fa-solid fa-bell"></i>
+            <span class="nav-badge" id="notif-count-badge">0</span>
+          </button>
+          <!-- Dropdown Notifications Menu -->
+          <div class="notifications-dropdown" id="notifications-dropdown">
+            <div class="dropdown-header">
+              <span>Notifications</span>
+              <a onclick="markAllNotificationsRead()" style="font-size: 11px; color: var(--accent-color); cursor: pointer;">Clear All</a>
+            </div>
+            <div id="notifications-dropdown-list">
+              <!-- Rendered programmatically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark mode switch -->
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Mobile hamburger menu -->
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="container" style="padding-top: 30px; min-height: calc(100vh - 350px);">
+    
+    <!-- 1. LANDING PAGE VIEW -->
+    <section class="view-section active" id="view-landing">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-badge">
+          <i class="fa-solid fa-sparkles"></i> Rated #1 Local Marketplace in 2026
+        </div>
+        <h1>Find Professional Service Providers <br><span>Right at Your Doorstep</span></h1>
+        <p>Book certified electricians, plumbers, painters, and academic tutors instantly. Backed by real customer reviews and 100% secure payments.</p>
+        
+        <!-- Search bar -->
+        <div class="search-box-container">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="landing-search-query" placeholder="What service do you need?">
+          </div>
+          <div class="search-input-group">
+            <i class="fa-solid fa-gears"></i>
+            <select id="landing-search-category">
+              <option value="">All Categories</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Plumber">Plumber</option>
+              <option value="AC Technician">AC Technician</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="CCTV Installer">CCTV Installer</option>
+              <option value="Home Cleaning">Home Cleaning</option>
+              <option value="Tutor">Tutor</option>
+            </select>
+          </div>
+          <div class="search-input-group">
+            <i class="fa-solid fa-location-dot"></i>
+            <select id="landing-search-location">
+              <option value="">All Locations</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Islamabad">Islamabad</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="triggerLandingSearch()">Search Now</button>
+        </div>
+
+        <div class="popular-tags">
+          <span class="popular-tag" onclick="quickTagSearch('AC Technician')">AC Repair</span>
+          <span class="popular-tag" onclick="quickTagSearch('Electrician')">Wiring</span>
+          <span class="popular-tag" onclick="quickTagSearch('Home Cleaning')">Deep Clean</span>
+          <span class="popular-tag" onclick="quickTagSearch('Tutor')">Math Tutor</span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-subtitle">Choose from our selected list of everyday household and educational professional services</p>
+      
+      <div class="categories-grid" id="categories-list">
+        <!-- Rendered programmatically -->
+      </div>
+
+      <!-- Stats section -->
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h2>40+</h2>
+            <p>Active Verified Experts</p>
+          </div>
+          <div class="stat-item">
+            <h2>1,200+</h2>
+            <p>Completed Bookings</p>
+          </div>
+          <div class="stat-item">
+            <h2>98%</h2>
+            <p>Customer Satisfaction</p>
+          </div>
+          <div class="stat-item">
+            <h2>15m</h2>
+            <p>Avg Response Time</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Providers Section -->
+      <div class="dashboard-header" style="margin-top: 40px; margin-bottom: 20px;">
+        <div>
+          <h2>Featured Providers</h2>
+          <p style="color: var(--text-muted); font-size: 14px;">Top-rated professionals with guaranteed premium services</p>
+        </div>
+        <button class="btn btn-secondary" onclick="switchView('browse')">View All Providers</button>
+      </div>
+
+      <div class="providers-grid" id="featured-providers-list" style="margin-bottom: 60px;">
+        <!-- Rendered programmatically -->
+      </div>
+    </section>
+
+    <!-- 2. BROWSE SERVICES VIEW (ADVANCED SEARCH) -->
+    <section class="view-section" id="view-browse">
+      <div class="search-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+          <div class="filter-group">
+            <h3>Filters</h3>
+          </div>
+          
+          <div class="filter-group">
+            <label class="filter-title">Search Keyword</label>
+            <input type="text" id="filter-keyword" placeholder="e.g. wire, pipe, repair" oninput="filterProviders()">
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Category</label>
+            <select id="filter-category" onchange="filterProviders()">
+              <option value="">All Categories</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Plumber">Plumber</option>
+              <option value="AC Technician">AC Technician</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="CCTV Installer">CCTV Installer</option>
+              <option value="Home Cleaning">Home Cleaning</option>
+              <option value="Tutor">Tutor</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Location</label>
+            <select id="filter-location" onchange="filterProviders()">
+              <option value="">All Cities</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Islamabad">Islamabad</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-title">Sort By</label>
+            <select id="filter-sort" onchange="filterProviders()">
+              <option value="rating">Highest Rating</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="experience">Years of Experience</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <div style="display: flex; justify-content: space-between;">
+              <label class="filter-title">Max Hourly Price</label>
+              <span id="price-limit-display" style="font-size: 12px; font-weight: 700;">Rs. 3,500</span>
+            </div>
+            <input type="range" id="filter-price" class="price-slider" min="500" max="3500" step="100" value="3500" oninput="updatePriceSliderDisplay(this.value); filterProviders();">
+            <div class="price-range-labels">
+              <span>Rs. 500</span>
+              <span>Rs. 3,500</span>
+            </div>
+          </div>
+
+          <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="filter-verified" onchange="filterProviders()" style="cursor: pointer;">
+            <label for="filter-verified" style="font-size: 13px; font-weight: 600; cursor: pointer;">Verified Only</label>
+          </div>
+
+          <button class="btn btn-secondary" onclick="resetFilters()" style="width: 100%; margin-top: 10px;">Reset Filters</button>
+        </aside>
+
+        <!-- Right Listings Area -->
+        <div>
+          <!-- Simulated Map Banner -->
+          <div class="map-container-toggle">
+            <button class="btn btn-secondary" onclick="toggleMapView()" id="map-toggle-btn">
+              <i class="fa-solid fa-map"></i> Show Map View
+            </button>
+          </div>
+
+          <div class="map-section" id="simulated-map-wrapper" style="display: none; margin-top: 16px;">
+            <div class="simulated-map" id="map-canvas">
+              <!-- Dynamic map pins loaded programmatically -->
+            </div>
+          </div>
+
+          <div class="results-header" style="margin-top: 20px;">
+            <div class="results-count" id="browse-results-count">Showing 40 service providers</div>
+          </div>
+
+          <!-- Provider Cards Grid -->
+          <div class="providers-grid" id="browse-providers-list">
+            <!-- Loaded programmatically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARDS VIEW (ROLE SENSITIVE) -->
+    <section class="view-section" id="view-dashboard">
+      
+      <!-- A. CUSTOMER DASHBOARD -->
+      <div id="dashboard-customer-view">
+        <div class="dashboard-header">
+          <div class="dashboard-title-area">
+            <h1>Customer Portal</h1>
+            <p>Welcome back! Monitor your booking history, favorite experts, and chat logs.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stats-grid">
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-blue"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="dashboard-stat-info"><h3 id="cust-stat-bookings">0</h3><p>Total Bookings</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-green"><i class="fa-solid fa-heart"></i></div>
+            <div class="dashboard-stat-info"><h3 id="cust-stat-favs">0</h3><p>Saved Providers</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-orange"><i class="fa-solid fa-wallet"></i></div>
+            <div class="dashboard-stat-info"><h3 id="cust-stat-spend">Rs. 0</h3><p>Total Spent</p></div>
+          </div>
+        </div>
+
+        <div class="modal-tabs" style="margin-bottom: 24px;">
+          <button class="modal-tab-btn active" onclick="switchDashboardTab('customer', 'bookings', this)">My Bookings</button>
+          <button class="modal-tab-btn" onclick="switchDashboardTab('customer', 'favs', this)" id="dashboard-favs-tab">Saved Favorites</button>
+          <button class="modal-tab-btn" onclick="switchDashboardTab('customer', 'chat', this)">Chat Inbox <span class="chat-unread-badge" id="chat-badge-global" style="display:none;">0</span></button>
+        </div>
+
+        <!-- Dashboard Tabs Panels -->
+        <div id="cust-tab-bookings" class="tab-content active">
+          <div class="dashboard-card-table">
+            <div class="dashboard-card-title">Bookings History</div>
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Service Expert</th>
+                    <th>Category</th>
+                    <th>Date & Time</th>
+                    <th>Charges</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customer-bookings-list">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="cust-tab-favs" class="tab-content">
+          <div class="providers-grid" id="customer-favorites-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div id="cust-tab-chat" class="tab-content">
+          <div class="chat-container">
+            <div class="chat-sidebar">
+              <div class="chat-search-bar">
+                <input type="text" placeholder="Search contacts..." oninput="filterChatList(this.value)">
+              </div>
+              <div class="chat-list" id="chat-inbox-list">
+                <!-- Chat partners -->
+              </div>
+            </div>
+            <div class="chat-window">
+              <!-- Active Chat Area -->
+              <div class="chat-header" id="active-chat-header" style="visibility: hidden;">
+                <div class="chat-header-user">
+                  <img class="chat-list-avatar" id="active-chat-avatar" src="" alt="Avatar">
+                  <div>
+                    <div class="chat-header-name" id="active-chat-name">Muhammad Ali</div>
+                    <div class="chat-header-status" id="active-chat-status">Online</div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-messages" id="chat-messages-container">
+                <div class="empty-state">
+                  <div class="empty-state-icon"><i class="fa-solid fa-comments"></i></div>
+                  <div class="empty-state-text">Select a conversation from the list to start messaging.</div>
+                </div>
+              </div>
+              <!-- Typing Indicator inside chat -->
+              <div class="chat-typing-indicator" id="chat-typing-indicator" style="display: none; margin-left: 20px;">
+                <div class="chat-typing-dots">
+                  <div class="chat-typing-dot"></div>
+                  <div class="chat-typing-dot"></div>
+                  <div class="chat-typing-dot"></div>
+                </div>
+                <span style="margin-left: 8px;" id="typing-text">Zahid Khan is typing...</span>
+              </div>
+              <div class="chat-input-area" id="chat-input-wrapper" style="visibility: hidden;">
+                <input type="text" id="chat-input-message" placeholder="Type a message..." onkeypress="handleChatKeyPress(event)">
+                <button class="btn btn-primary btn-icon" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. PROVIDER DASHBOARD -->
+      <div id="dashboard-provider-view" style="display: none;">
+        <!-- Provider view selection simulation -->
+        <div class="provider-selector-bar">
+          <div>
+            <strong>Viewing Dashboard as:</strong>
+            <select id="provider-switcher" onchange="loadProviderDashboard(this.value)">
+              <!-- Loaded programmatically -->
+            </select>
+          </div>
+          <div>
+            <span>Availability Status:</span>
+            <button class="btn btn-secondary" style="padding: 4px 12px;" id="provider-availability-toggle" onclick="toggleProviderAvailability()">Online</button>
+          </div>
+        </div>
+
+        <div class="dashboard-header">
+          <div class="dashboard-title-area">
+            <h1 id="provider-dash-name">Muhammad Ali (Electrician)</h1>
+            <p>Manage your bookings, track your earnings, and view client messages.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stats-grid">
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-blue"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="dashboard-stat-info"><h3 id="prov-stat-earnings">Rs. 0</h3><p>Total Revenue</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-green"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="dashboard-stat-info"><h3 id="prov-stat-bookings">0</h3><p>Active Requests</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-orange"><i class="fa-solid fa-star"></i></div>
+            <div class="dashboard-stat-info"><h3 id="prov-stat-rating">4.8</h3><p>Avg Rating</p></div>
+          </div>
+        </div>
+
+        <div class="dashboard-content-split">
+          <!-- Main Left Panel -->
+          <div>
+            <div class="modal-tabs" style="margin-bottom: 24px;">
+              <button class="modal-tab-btn active" onclick="switchDashboardTab('provider', 'bookings', this)">Booking Orders</button>
+              <button class="modal-tab-btn" onclick="switchDashboardTab('provider', 'gallery', this)">Gallery & Portfolio</button>
+              <button class="modal-tab-btn" onclick="switchDashboardTab('provider', 'subscription', this)">Upgrade & Subscription</button>
+            </div>
+
+            <!-- Booking Requests -->
+            <div id="prov-tab-bookings" class="tab-content active">
+              <div class="dashboard-card-table">
+                <div class="dashboard-card-title">Client Bookings</div>
+                <div class="data-table-container">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Client</th>
+                        <th>Location</th>
+                        <th>Date & Time</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="provider-bookings-list">
+                      <!-- Rendered programmatically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Portfolio Upload Simulation -->
+            <div id="prov-tab-gallery" class="tab-content">
+              <div class="dashboard-card-table">
+                <div class="dashboard-card-title">
+                  <span>Manage Portfolio Images</span>
+                  <button class="btn btn-primary" onclick="simulatePortfolioUpload()" style="padding: 6px 12px; font-size: 12px;">Add Image</button>
+                </div>
+                <div class="portfolio-grid" id="provider-portfolio-list" style="margin-top: 16px;">
+                  <!-- Rendered programmatically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Subscriptions and Payments -->
+            <div id="prov-tab-subscription" class="tab-content">
+              <div class="dashboard-card-table">
+                <div class="dashboard-card-title">Membership Plan</div>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+                  Your current membership tier is: <span id="current-subscription-tier" style="font-weight:700; color:var(--accent-color);">Featured Plan</span>
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                  <div style="border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; text-align: center;">
+                    <h4>Free Tier</h4>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Basic visibility. High commission rates on orders.</p>
+                    <div style="font-size: 18px; font-weight: 800; margin-bottom: 16px;">Rs. 0 <span style="font-size:12px; font-weight:500;">/ mo</span></div>
+                    <button class="btn btn-secondary" onclick="simulateUpgrade('free')" style="width: 100%;">Active</button>
+                  </div>
+                  <div style="border: 1.5px solid var(--border-color); border-radius: 12px; padding: 20px; text-align: center; position: relative;">
+                    <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background-color: var(--primary); color: var(--primary-foreground); font-size: 10px; padding: 2px 8px; border-radius: 50px; font-weight: 700;">RECOMMENDED</div>
+                    <h4>Premium Plan</h4>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Enhanced SEO ranking. Verified partner priority support.</p>
+                    <div style="font-size: 18px; font-weight: 800; margin-bottom: 16px;">Rs. 1,500 <span style="font-size:12px; font-weight:500;">/ mo</span></div>
+                    <button class="btn btn-primary" onclick="simulateUpgrade('premium')" style="width: 100%;">Upgrade</button>
+                  </div>
+                  <div style="border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; text-align: center;">
+                    <h4>Featured Plan</h4>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 8px 0 16px;">Top landing page spots. Highlight badge on search cards.</p>
+                    <div style="font-size: 18px; font-weight: 800; margin-bottom: 16px;">Rs. 3,000 <span style="font-size:12px; font-weight:500;">/ mo</span></div>
+                    <button class="btn btn-secondary" onclick="simulateUpgrade('featured')" style="width: 100%;">Upgrade</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Chart Panel -->
+          <div>
+            <div class="dashboard-card-table" style="height: 100%;">
+              <div class="dashboard-card-title">Earnings Analytics</div>
+              <div style="position: relative; height: 260px; width: 100%; margin-top: 20px;">
+                <canvas id="providerEarningsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. ADMIN PORTAL -->
+      <div id="dashboard-admin-view" style="display: none;">
+        <div class="dashboard-header">
+          <div class="dashboard-title-area">
+            <h1>Platform Administration</h1>
+            <p>System Overview: Moderate listings, verify new service providers, and view transaction details.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-stats-grid">
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-blue"><i class="fa-solid fa-users"></i></div>
+            <div class="dashboard-stat-info"><h3 id="admin-stat-users">40</h3><p>Total Experts</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-green"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="dashboard-stat-info"><h3 id="admin-stat-verified">32</h3><p>Verified Experts</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-orange"><i class="fa-solid fa-clock"></i></div>
+            <div class="dashboard-stat-info"><h3 id="admin-stat-pending">8</h3><p>Unverified List</p></div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon bg-icon-red"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="dashboard-stat-info"><h3 id="admin-stat-volume">Rs. 45,000</h3><p>Gateway Revenue</p></div>
+          </div>
+        </div>
+
+        <div class="modal-tabs" style="margin-bottom: 24px;">
+          <button class="modal-tab-btn active" onclick="switchDashboardTab('admin', 'verify', this)">Verification Queue</button>
+          <button class="modal-tab-btn" onclick="switchDashboardTab('admin', 'users', this)">User Management</button>
+          <button class="modal-tab-btn" onclick="switchDashboardTab('admin', 'payments', this)">Transaction Log</button>
+          <button class="modal-tab-btn" onclick="switchDashboardTab('admin', 'audit', this)">Audit Logs</button>
+        </div>
+
+        <!-- Verification queue -->
+        <div id="admin-tab-verify" class="tab-content active">
+          <div class="dashboard-card-table">
+            <div class="dashboard-card-title">Provider Verification Queue</div>
+            <div id="admin-verification-list">
+              <!-- Loaded programmatically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- User controls -->
+        <div id="admin-tab-users" class="tab-content">
+          <div class="dashboard-card-table">
+            <div class="dashboard-card-title">Registered Users</div>
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Expert ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Membership</th>
+                    <th>Account Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-list">
+                  <!-- Loaded programmatically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments log -->
+        <div id="admin-tab-payments" class="tab-content">
+          <div class="dashboard-card-table">
+            <div class="dashboard-card-title">Platform Gateway Transactions</div>
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>Booking Ref</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Payment Status</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-payments-list">
+                  <!-- Loaded programmatically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit logs -->
+        <div id="admin-tab-audit" class="tab-content">
+          <div class="dashboard-card-table">
+            <div class="dashboard-card-title">Platform Audit Logs</div>
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Log ID</th>
+                    <th>Admin User</th>
+                    <th>Action Details</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-audit-list">
+                  <!-- Loaded programmatically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house-laptop"></i> ServiceHub
+          </div>
+          <p class="footer-desc">The leading startup platform connecting homeowners and corporate offices with verified, high-quality, local service professionals.</p>
+          <div class="footer-socials">
+            <a class="footer-social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a class="footer-social-btn" href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a class="footer-social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a onclick="quickTagSearch('Electrician')">Electrician services</a></li>
+            <li><a onclick="quickTagSearch('Plumber')">Plumbing solutions</a></li>
+            <li><a onclick="quickTagSearch('AC Technician')">Air Conditioner repair</a></li>
+            <li><a onclick="quickTagSearch('Home Cleaning')">Deep cleaning</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Cities Covered</h4>
+          <ul>
+            <li><a onclick="quickCitySearch('Lahore')">Lahore, Punjab</a></li>
+            <li><a onclick="quickCitySearch('Karachi')">Karachi, Sindh</a></li>
+            <li><a onclick="quickCitySearch('Islamabad')">Islamabad, Capital</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support & Security</h4>
+          <ul>
+            <li><a href="#">Security Guidelines</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">FAQ & Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ServiceHub Inc. All rights reserved. Built with professional responsive UX layouts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4. PROVIDER PROFILE MODAL -->
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal-container">
+      <!-- banner -->
+      <div class="modal-header-banner">
+        <button class="modal-close-btn" onclick="closeProfileModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-profile-header">
+        <img class="modal-avatar" id="modal-avatar" src="" alt="Avatar">
+        <div class="modal-header-info">
+          <h2 id="modal-name">Muhammad Ali <i class="fa-solid fa-circle-check verified-badge" id="modal-verified-badge" title="Verified Expert"></i></h2>
+          <span class="provider-category" id="modal-category">Electrician</span>
+          <div class="provider-rating-row" style="margin-top: 6px; margin-bottom: 0;">
+            <i class="fa-solid fa-star star-icon"></i>
+            <span id="modal-rating">4.8</span>
+            <span style="color: var(--text-muted); font-weight: 500;" id="modal-reviews-count">(34 Reviews)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- details tabs & list -->
+        <div>
+          <div class="modal-tabs">
+            <button class="modal-tab-btn active" onclick="switchModalTab('about', this)">About & Skills</button>
+            <button class="modal-tab-btn" onclick="switchModalTab('portfolio', this)">Work Portfolio</button>
+            <button class="modal-tab-btn" onclick="switchModalTab('reviews', this)">Reviews</button>
+          </div>
+
+          <!-- tab about -->
+          <div id="modal-tab-about" class="tab-content active">
+            <p id="modal-description" style="font-size: 14px; line-height: 1.6; color: var(--text-muted); margin-bottom: 24px;">Professional bio here...</p>
+            <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px;">Expertise & Skills</h4>
+            <div class="skills-badges" id="modal-skills-container">
+              <!-- loaded programmatically -->
+            </div>
+            
+            <div style="display: flex; gap: 30px; margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+              <div>
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Experience</div>
+                <div style="font-weight: 700; font-size: 15px;" id="modal-experience">8 Years</div>
+              </div>
+              <div>
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Base Rate</div>
+                <div style="font-weight: 700; font-size: 15px;" id="modal-rate">Rs. 1,200 / hr</div>
+              </div>
+              <div>
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Working Area</div>
+                <div style="font-weight: 700; font-size: 15px;" id="modal-location">DHA, Lahore</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- tab portfolio -->
+          <div id="modal-tab-portfolio" class="tab-content">
+            <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 16px;">Completed Projects Showcase</h4>
+            <div class="portfolio-grid" id="modal-portfolio-container">
+              <!-- images programmatically -->
+            </div>
+          </div>
+
+          <!-- tab reviews -->
+          <div id="modal-tab-reviews" class="tab-content">
+            <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 16px;">Client Reviews</h4>
+            <div id="modal-reviews-list">
+              <!-- populated dynamically -->
+            </div>
+
+            <!-- Add Review form -->
+            <div class="add-review-form">
+              <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 8px;">Write a Review</h4>
+              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Share your rating and detailed project feedback with the community.</p>
+              
+              <div class="star-rating-select" id="star-selector">
+                <i class="fa-solid fa-star active" data-val="1"></i>
+                <i class="fa-solid fa-star active" data-val="2"></i>
+                <i class="fa-solid fa-star active" data-val="3"></i>
+                <i class="fa-solid fa-star active" data-val="4"></i>
+                <i class="fa-solid fa-star active" data-val="5"></i>
+              </div>
+              <input type="hidden" id="review-rating-value" value="5">
+
+              <div style="margin-bottom: 16px;">
+                <textarea id="review-comment-value" rows="3" placeholder="Explain the quality of service, speed, pricing, and manners..." style="width: 100%; border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; font-size: 13px; outline:none; background-color: var(--bg-main); color: var(--text-main);"></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="submitUserReview()">Submit Review</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar booking form -->
+        <div>
+          <div class="booking-sidebar-card">
+            <div class="booking-price-header">
+              <span id="booking-hourly-rate">Rs. 1,200</span>
+              <span class="booking-price-unit">/ hr</span>
+            </div>
+            
+            <div class="booking-form-group">
+              <label>Select Date</label>
+              <input type="date" id="booking-date" onchange="calculateBookingCosts()">
+            </div>
+            <div class="booking-form-group">
+              <label>Select Time Slot</label>
+              <input type="time" id="booking-time" value="09:00" onchange="calculateBookingCosts()">
+            </div>
+            <div class="booking-form-group">
+              <label>Duration (Hours)</label>
+              <input type="number" id="booking-duration" min="1" max="12" value="2" onchange="calculateBookingCosts()" oninput="calculateBookingCosts()">
+            </div>
+            <div class="booking-form-group">
+              <label>Detailed Job Notes</label>
+              <textarea id="booking-notes" rows="2" placeholder="Describe the service details (e.g. wall switch sparking, geyser leakage)"></textarea>
+            </div>
+
+            <!-- pricing details -->
+            <div style="margin: 16px 0; border-top: 1px solid var(--border-color); padding-top: 16px;">
+              <div class="booking-summary-row">
+                <span id="booking-hours-label">Rs. 1,200 x 2 hours</span>
+                <span id="booking-base-total">Rs. 2,400</span>
+              </div>
+              <div class="booking-summary-row">
+                <span>Platform Security Fee</span>
+                <span>Rs. 150</span>
+              </div>
+              <div class="booking-summary-row booking-summary-total">
+                <span>Grand Total</span>
+                <span id="booking-grand-total">Rs. 2,550</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 12px;" onclick="confirmServiceBooking()">Book Instantly</button>
+            
+            <div style="display: flex; gap: 8px;">
+              <a class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 12px;" id="modal-whatsapp-btn" href="#" target="_blank">
+                <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 16px;"></i> WhatsApp
+              </a>
+              <button class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 12px;" onclick="initiateDashboardChat()">
+                <i class="fa-solid fa-comment-dots" style="color: var(--accent-color);"></i> Live Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Area -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main JavaScript App Logic -->
+  <script>
+    // Constants for dynamic generation
+    const categories = ["Electrician", "Plumber", "AC Technician", "Carpenter", "Painter", "CCTV Installer", "Home Cleaning", "Tutor"];
+    
+    const categoryIcons = {
+      "Electrician": "fa-solid fa-plug",
+      "Plumber": "fa-solid fa-faucet-drip",
+      "AC Technician": "fa-solid fa-snowflake",
+      "Carpenter": "fa-solid fa-hammer",
+      "Painter": "fa-solid fa-paint-roller",
+      "CCTV Installer": "fa-solid fa-video",
+      "Home Cleaning": "fa-solid fa-broom",
+      "Tutor": "fa-solid fa-graduation-cap"
+    };
+
+    const names = {
+      "Electrician": ["Muhammad Ali", "Zahid Khan", "Imran Shah", "Bilal Ahmed", "Sajid Mahmood"],
+      "Plumber": ["Tariq Jamil", "Kamran Akmal", "Yousuf Raza", "Arshad Masood", "Waseem Akram"],
+      "AC Technician": ["Fahad Mustafa", "Yasir Hussain", "Nabeel Qureshi", "Salman Khan", "Hamza Ali"],
+      "Carpenter": ["Farhan Saeed", "Rizwan Ahmed", "Javed Iqbal", "Sohail Tanvir", "Asif Ali"],
+      "Painter": ["Zafar Iqbal", "Noman Ejaz", "Adnan Siddiqui", "Haris Rauf", "Babar Azam"],
+      "CCTV Installer": ["Shahid Afridi", "Shoaib Malik", "Wahab Riaz", "Umer Gul", "Saeed Ajmal"],
+      "Home Cleaning": ["Ayesha Khan", "Sana Javed", "Saba Qamar", "Mahira Khan", "Hania Amir"],
+      "Tutor": ["Dr. Farooq", "Prof. Rehman", "Sadia Imam", "Maria Khan", "Amina Bibi"]
+    };
+
+    const cities = ["Lahore", "Karachi", "Islamabad"];
+    const areas = {
+      "Lahore": ["DHA Phase 5", "Gulberg III", "Johar Town", "Model Town", "Cantt"],
+      "Karachi": ["Clifton", "DHA Phase 6", "Gulshan-e-Iqbal", "PECHS", "North Nazimabad"],
+      "Islamabad": ["F-8", "G-11", "I-8", "E-11", "Bahria Town"]
+    };
+
+    const categorySkills = {
+      "Electrician": ["Wiring", "DB Repair", "Smart Home", "Short Circuit Repair", "Generator Setup"],
+      "Plumber": ["Leak Detection", "Geyser Repair", "Drain Unclogging", "Pipe Fittings", "Water Pump Repair"],
+      "AC Technician": ["AC Service", "Gas Charging", "Inverter Repair", "AC Installation", "Compressor Swap"],
+      "Carpenter": ["Furniture Polish", "Door Repair", "Kitchen Cabinets", "Sofa Repair", "Wood Fitting"],
+      "Painter": ["Wall Painting", "Wood Polish", "Weather Sheet", "Wallpaper Setup", "Texture Painting"],
+      "CCTV Installer": ["IP Cameras", "DVR Configuration", "Mobile App Link", "Cabling", "Bio-metrics Setup"],
+      "Home Cleaning": ["Deep Cleaning", "Sofa Cleaning", "Carpet Wash", "Disinfection", "Kitchen Cleaning"],
+      "Tutor": ["Mathematics", "Physics", "Chemistry", "English Grammar", "O/A Level Prep"]
+    };
+
+    const reviewComments = [
+      "Excellent service! Arrived right on time and fixed the issue quickly.",
+      "Very professional and knowledgeable. Highly recommended!",
+      "Great experience. The pricing was fair and work was high quality.",
+      "Friendly behavior and clean work. Satisfied with the job.",
+      "Highly skilled professional. Found and fixed a problem two others couldn't.",
+      "Very neat and tidy. Explained the problem clearly before fixing it.",
+      "Outstanding work! Very polite and professional. Will hire again."
+    ];
+    
+    const reviewerNames = ["Ali Raza", "Sara Khan", "Ahmad Bilal", "Zainab Bibi", "Hamza Shah", "Fatima Dar", "Usman Malik", "Sana Yousuf"];
+
+    // Application state
+    let providers = [];
+    let bookings = [];
+    let favorites = [];
+    let reviews = [];
+    let chatMessages = {};
+    let notifications = [];
+    let currentUserRole = "customer"; // customer | provider | admin
+    let currentProviderId = "prov-1"; // active provider context for provider dashboard
+    let activeChatPartnerId = null;
+    let selectedModalProviderId = null;
+    let mapVisible = false;
+
+    // Seeding datasets on startup
+    function seedData() {
+      const unsplashPortraits = [
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1504257404165-0d53012a9ae6?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=256&h=256&q=80",
+        "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=256&h=256&q=80"
+      ];
+
+      // 1. Providers seeding
+      let idCounter = 1;
+      categories.forEach(cat => {
+        const catNames = names[cat];
+        catNames.forEach((name, idx) => {
+          const city = cities[idCounter % cities.length];
+          const cityAreas = areas[city];
+          const area = cityAreas[idx % cityAreas.length];
+          const experience = 3 + (idx * 2) + (idCounter % 4);
+          const price = 800 + (idx * 300) + (idCounter % 5) * 100;
+          const rating = parseFloat((4.3 + (idx * 0.12) + (idCounter % 3) * 0.05).toFixed(1));
+          const reviewsCount = 12 + (idx * 15) + (idCounter % 10);
+          const verified = idCounter % 6 !== 0; // some unverified
+          const featured = idCounter % 7 === 0 || idx === 0;
+          const availability = (idCounter % 4 === 0) ? "offline" : "online";
+          
+          const description = `Professional ${cat} with over ${experience} years of hands-on experience serving residential and commercial clients in ${city}. Expert in ${categorySkills[cat].slice(0, 3).join(", ")}. Dedicated to quality workmanship, customer satisfaction, and safe practices.`;
+          
+          const skills = [...categorySkills[cat]];
+          const avatar = unsplashPortraits[(idCounter - 1) % unsplashPortraits.length];
+          
+          const portfolioImages = [
+            `https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop&q=60`,
+            `https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=300&fit=crop&q=60`,
+            `https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=300&fit=crop&q=60`
+          ];
+
+          providers.push({
+            id: `prov-${idCounter}`,
+            name,
+            category: cat,
+            experience,
+            price,
+            city,
+            area,
+            description,
+            availability,
+            rating,
+            reviewsCount,
+            verified,
+            featured,
+            skills,
+            portfolio: portfolioImages,
+            whatsapp: `92300${Math.floor(1000000 + Math.random() * 9000000)}`,
+            email: `${name.toLowerCase().replace(" ", ".")}@example.com`,
+            phone: `0300-${Math.floor(1000000 + Math.random() * 9000000)}`,
+            plan: featured ? "featured" : (idx % 2 === 0 ? "premium" : "free")
+          });
+          idCounter++;
+        });
+      });
+
+      // Save providers to state
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      // 2. Reviews seeding
+      let reviewIdCounter = 1;
+      providers.forEach(p => {
+        const numReviews = 2 + (p.price % 3);
+        for (let i = 0; i < numReviews; i++) {
+          const reviewer = reviewerNames[(reviewIdCounter + i) % reviewerNames.length];
+          const rRating = Math.min(5, Math.max(3, Math.round(p.rating + (i % 2 === 0 ? 0.3 : -0.4))));
+          const comment = reviewComments[(reviewIdCounter * i) % reviewComments.length];
+          const daysAgo = 2 + (reviewIdCounter % 30);
+          const rDate = new Date();
+          rDate.setDate(rDate.getDate() - daysAgo);
+          
+          reviews.push({
+            id: `rev-${reviewIdCounter}`,
+            providerId: p.id,
+            reviewer,
+            rating: rRating,
+            comment,
+            createdAt: rDate.toISOString().split('T')[0]
+          });
+          reviewIdCounter++;
+        }
+      });
+      localStorage.setItem("sh_reviews", JSON.stringify(reviews));
+
+      // 3. Bookings seeding (Completed, pending, cancelled)
+      const bookingDates = ["2026-06-20", "2026-06-22", "2026-06-24", "2026-06-26", "2026-06-28"];
+      for (let i = 1; i <= 8; i++) {
+        const prov = providers[i % providers.length];
+        const status = i < 4 ? "completed" : (i < 6 ? "approved" : (i < 8 ? "pending" : "cancelled"));
+        bookings.push({
+          id: `BK-${1000 + i}`,
+          providerId: prov.id,
+          providerName: prov.name,
+          category: prov.category,
+          date: bookingDates[i % bookingDates.length],
+          time: "10:00",
+          notes: "Mocked initial system booking details.",
+          status: status,
+          duration: 2,
+          rate: prov.price,
+          total: (prov.price * 2) + 150,
+          customerName: "Ali Raza"
+        });
+      }
+      localStorage.setItem("sh_bookings", JSON.stringify(bookings));
+
+      // 4. Initial chat messages setup
+      providers.slice(0, 3).forEach(p => {
+        const threadId = `chat_customer_${p.id}`;
+        chatMessages[threadId] = [
+          { sender: "customer", text: `Hello ${p.name}, are you available tomorrow?`, time: "11:20 AM" },
+          { sender: "provider", text: "Hi! Yes, I am available. You can book my service directly through my profile card.", time: "11:23 AM" }
+        ];
+      });
+      localStorage.setItem("sh_chat", JSON.stringify(chatMessages));
+
+      // 5. Notifications setup
+      notifications = [
+        { id: "nt-1", title: "Booking Confirmed", body: "Your booking with Muhammad Ali has been approved.", time: "2 hrs ago", read: false },
+        { id: "nt-2", title: "New Message", body: "Zahid Khan replied to your pricing inquiry.", time: "3 hrs ago", read: false },
+        { id: "nt-3", title: "Welcome to ServiceHub", body: "Check out top-rated categories and find experts now.", time: "1 day ago", read: true }
+      ];
+      localStorage.setItem("sh_notifications", JSON.stringify(notifications));
+    }
+
+    // Load state from LocalStorage
+    function loadState() {
+      // Force clear old local storage cache to seed fresh Unsplash images
+      if (!localStorage.getItem("sh_seeded_unsplash_v2")) {
+        localStorage.removeItem("sh_providers");
+        localStorage.removeItem("sh_bookings");
+        localStorage.removeItem("sh_favorites");
+        localStorage.removeItem("sh_reviews");
+        localStorage.removeItem("sh_chat");
+        localStorage.removeItem("sh_notifications");
+        localStorage.setItem("sh_seeded_unsplash_v2", "true");
+      }
+
+      const storedProviders = localStorage.getItem("sh_providers");
+      const storedBookings = localStorage.getItem("sh_bookings");
+      const storedFavs = localStorage.getItem("sh_favorites");
+      const storedReviews = localStorage.getItem("sh_reviews");
+      const storedChat = localStorage.getItem("sh_chat");
+      const storedNotif = localStorage.getItem("sh_notifications");
+      
+      if (!storedProviders) {
+        seedData();
+      } else {
+        providers = JSON.parse(storedProviders);
+        bookings = JSON.parse(storedBookings || "[]");
+        favorites = JSON.parse(storedFavs || "[]");
+        reviews = JSON.parse(storedReviews || "[]");
+        chatMessages = JSON.parse(storedChat || "{}");
+        notifications = JSON.parse(storedNotif || "[]");
+      }
+      
+      // Load selected theme
+      const currentTheme = localStorage.getItem("sh_theme") || "light";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      updateThemeToggleIcon(currentTheme);
+
+      updateFavoritesBadge();
+      updateNotificationsBadge();
+    }
+
+    // Navigation and Routing
+    function switchView(viewId, tabTarget = null) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-link").forEach(lnk => lnk.classList.remove("active"));
+      
+      const targetSec = document.getElementById(`view-${viewId}`);
+      if (targetSec) {
+        targetSec.classList.add("active");
+      }
+      
+      // Update Navbar link state
+      const navLinks = {
+        "landing": 0,
+        "browse": 1,
+        "dashboard": 2
+      };
+      
+      const linkIndex = navLinks[viewId];
+      if (linkIndex !== undefined) {
+        document.querySelectorAll(".nav-link")[linkIndex].classList.add("active");
+      }
+
+      // Close mobile menu if active
+      document.getElementById("navbar-links").classList.remove("active");
+
+      // Handle specific sub-dashboard tabs
+      if (viewId === "dashboard") {
+        if (currentUserRole === "customer") {
+          loadCustomerDashboard();
+          if (tabTarget === "favs") {
+            document.getElementById("dashboard-favs-tab").click();
+          }
+        } else if (currentUserRole === "provider") {
+          loadProviderDashboard(currentProviderId);
+        } else if (currentUserRole === "admin") {
+          loadAdminDashboard();
+        }
+      } else if (viewId === "browse") {
+        filterProviders();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // Role-based authorization switcher
+    function setUserRole(role) {
+      currentUserRole = role;
+      document.querySelectorAll(".role-btn").forEach(btn => btn.classList.remove("active"));
+      
+      if (role === "customer") {
+        document.getElementById("role-cust-btn").classList.add("active");
+      } else if (role === "provider") {
+        document.getElementById("role-prov-btn").classList.add("active");
+        // Default to first provider
+        currentProviderId = providers[0]?.id || "prov-1";
+      } else if (role === "admin") {
+        document.getElementById("role-adm-btn").classList.add("active");
+      }
+      
+      showToast("Access Level Updated", `Switched dashboard access to the ${role.toUpperCase()} role.`);
+      
+      // If we are currently in dashboard view, refresh the view
+      if (document.getElementById("view-dashboard").classList.contains("active")) {
+        switchView("dashboard");
+      }
+    }
+
+    // Dark/Light Theme Manager
+    function toggleTheme() {
+      let theme = document.documentElement.getAttribute("data-theme");
+      let nextTheme = theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("sh_theme", nextTheme);
+      updateThemeToggleIcon(nextTheme);
+    }
+
+    function updateThemeToggleIcon(theme) {
+      const themeBtn = document.getElementById("theme-toggle");
+      if (theme === "dark") {
+        themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+    }
+
+    // Favorite/Bookmark system
+    function toggleFavorite(providerId, event) {
+      if (event) event.stopPropagation();
+      const index = favorites.indexOf(providerId);
+      
+      if (index === -1) {
+        favorites.push(providerId);
+        showToast("Provider Bookmarked", "Saved to your favorites dashboard.");
+      } else {
+        favorites.splice(index, 1);
+        showToast("Provider Removed", "Removed from your bookmarks.");
+      }
+      
+      localStorage.setItem("sh_favorites", JSON.stringify(favorites));
+      updateFavoritesBadge();
+      
+      // Re-render elements if applicable
+      const viewBrowse = document.getElementById("view-browse");
+      if (viewBrowse.classList.contains("active")) {
+        filterProviders();
+      }
+      
+      const viewLanding = document.getElementById("view-landing");
+      if (viewLanding.classList.contains("active")) {
+        renderLandingFeatured();
+      }
+
+      if (currentUserRole === "customer" && document.getElementById("view-dashboard").classList.contains("active")) {
+        loadCustomerDashboard();
+      }
+    }
+
+    function updateFavoritesBadge() {
+      document.getElementById("fav-count-badge").innerText = favorites.length;
+    }
+
+    // Render Landing Page categories and featured list
+    function renderLandingCategories() {
+      const listContainer = document.getElementById("categories-list");
+      listContainer.innerHTML = "";
+      
+      categories.forEach(cat => {
+        const count = providers.filter(p => p.category === cat).length;
+        const iconClass = categoryIcons[cat] || "fa-solid fa-gears";
+        
+        const card = document.createElement("div");
+        card.className = "category-card";
+        card.onclick = () => {
+          document.getElementById("filter-category").value = cat;
+          switchView("browse");
+        };
+        
+        card.innerHTML = `
+          <div class="category-icon"><i class="${iconClass}"></i></div>
+          <h3>${cat}</h3>
+          <span>${count} Active Pros</span>
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    function renderLandingFeatured() {
+      const container = document.getElementById("featured-providers-list");
+      container.innerHTML = "";
+      
+      const featured = providers.filter(p => p.featured).slice(0, 4);
+      featured.forEach(p => {
+        const card = renderProviderCardHTML(p);
+        container.appendChild(card);
+      });
+    }
+
+    // Universal Provider Card Renderer
+    function renderProviderCardHTML(p) {
+      const isFav = favorites.includes(p.id);
+      const isVerified = p.verified ? `<i class="fa-solid fa-circle-check verified-badge" title="Verified Professional"></i>` : "";
+      const statusClass = p.availability === "online" ? "status-online" : "status-offline";
+      
+      const card = document.createElement("div");
+      card.className = "provider-card";
+      
+      card.innerHTML = `
+        ${p.featured ? `<div class="featured-badge">FEATURED</div>` : ""}
+        <button class="favorite-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${p.id}', event)">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+        <div class="provider-cover"></div>
+        <div class="provider-card-inner">
+          <div class="provider-avatar-container">
+            <img class="provider-avatar" src="${p.avatar}" alt="${p.name}">
+            <span class="status-indicator ${statusClass}"></span>
+          </div>
+          <div class="provider-info">
+            <span class="provider-category">${p.category}</span>
+            <h3>${p.name} ${isVerified}</h3>
+            
+            <div class="provider-rating-row">
+              <i class="fa-solid fa-star star-icon"></i>
+              <span>${p.rating}</span>
+              <span style="color: var(--text-muted); font-weight: 500;">(${p.reviewsCount} reviews)</span>
+            </div>
+
+            <div class="provider-details-row">
+              <div class="provider-detail-item">
+                <span class="provider-detail-label">Location</span>
+                <span class="provider-detail-value">${p.area.split(" ")[0]}, ${p.city}</span>
+              </div>
+              <div class="provider-detail-item">
+                <span class="provider-detail-label">Experience</span>
+                <span class="provider-detail-value">${p.experience} Yrs</span>
+              </div>
+              <div class="provider-detail-item">
+                <span class="provider-detail-label">Price</span>
+                <span class="provider-detail-value">Rs. ${p.price}/hr</span>
+              </div>
+            </div>
+
+            <p class="provider-bio">${p.description}</p>
+
+            <div class="provider-actions">
+              <button class="btn btn-secondary" onclick="openProfileModal('${p.id}')">View Profile</button>
+              <button class="btn btn-primary" onclick="openBookingTabFromCard('${p.id}')">Book Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    // Advanced search logic
+    function filterProviders() {
+      const keyword = document.getElementById("filter-keyword").value.toLowerCase();
+      const cat = document.getElementById("filter-category").value;
+      const loc = document.getElementById("filter-location").value;
+      const sort = document.getElementById("filter-sort").value;
+      const price = parseFloat(document.getElementById("filter-price").value);
+      const verifiedOnly = document.getElementById("filter-verified").checked;
+
+      let filtered = providers.filter(p => {
+        // Keyword match
+        const matchKeyword = !keyword || 
+          p.name.toLowerCase().includes(keyword) || 
+          p.description.toLowerCase().includes(keyword) ||
+          p.skills.some(s => s.toLowerCase().includes(keyword));
+        
+        // Category match
+        const matchCat = !cat || p.category === cat;
+        
+        // Location match
+        const matchLoc = !loc || p.city === loc;
+        
+        // Price match
+        const matchPrice = p.price <= price;
+
+        // Verified status match
+        const matchVer = !verifiedOnly || p.verified;
+
+        return matchKeyword && matchCat && matchLoc && matchPrice && matchVer;
+      });
+
+      // Apply Sort Logic
+      if (sort === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sort === "price-low") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sort === "price-high") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sort === "experience") {
+        filtered.sort((a, b) => b.experience - a.experience);
+      }
+
+      // Render cards
+      const container = document.getElementById("browse-providers-list");
+      container.innerHTML = "";
+      
+      document.getElementById("browse-results-count").innerText = `Showing ${filtered.length} service providers`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon"><i class="fa-solid fa-user-slash"></i></div>
+            <div class="empty-state-text">No service providers match your current filter selections.</div>
+          </div>
+        `;
+      } else {
+        // Show brief skeleton loader
+        container.innerHTML = Array(3).fill(0).map(() => `
+          <div class="provider-card">
+            <div class="provider-cover" style="opacity:0.05"></div>
+            <div class="provider-card-inner">
+              <div class="skeleton skeleton-avatar" style="margin-top:-48px; border:4px solid var(--bg-card);"></div>
+              <div class="skeleton skeleton-title" style="margin-top:16px;"></div>
+              <div class="skeleton skeleton-text" style="width:90%"></div>
+              <div class="skeleton skeleton-text" style="width:70%"></div>
+            </div>
+          </div>
+        `).join("");
+
+        setTimeout(() => {
+          container.innerHTML = "";
+          filtered.forEach(p => {
+            container.appendChild(renderProviderCardHTML(p));
+          });
+          // Update map pins if visible
+          if (mapVisible) {
+            renderMapPins(filtered);
+          }
+        }, 350);
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById("filter-keyword").value = "";
+      document.getElementById("filter-category").value = "";
+      document.getElementById("filter-location").value = "";
+      document.getElementById("filter-sort").value = "rating";
+      document.getElementById("filter-price").value = 3500;
+      document.getElementById("price-limit-display").innerText = "Rs. 3,500";
+      document.getElementById("filter-verified").checked = false;
+      filterProviders();
+    }
+
+    function updatePriceSliderDisplay(val) {
+      document.getElementById("price-limit-display").innerText = `Rs. ${parseInt(val).toLocaleString()}`;
+    }
+
+    function triggerLandingSearch() {
+      const q = document.getElementById("landing-search-query").value;
+      const c = document.getElementById("landing-search-category").value;
+      const l = document.getElementById("landing-search-location").value;
+
+      document.getElementById("filter-keyword").value = q;
+      document.getElementById("filter-category").value = c;
+      document.getElementById("filter-location").value = l;
+
+      switchView("browse");
+    }
+
+    function quickTagSearch(category) {
+      document.getElementById("filter-category").value = category;
+      switchView("browse");
+    }
+
+    function quickCitySearch(city) {
+      document.getElementById("filter-location").value = city;
+      switchView("browse");
+    }
+
+    // Toggle Simulated Map
+    function toggleMapView() {
+      mapVisible = !mapVisible;
+      const wrapper = document.getElementById("simulated-map-wrapper");
+      const btn = document.getElementById("map-toggle-btn");
+      
+      if (mapVisible) {
+        wrapper.style.display = "block";
+        btn.innerHTML = '<i class="fa-solid fa-map-location-dot"></i> Hide Map View';
+        btn.classList.add("btn-primary");
+        btn.classList.remove("btn-secondary");
+        filterProviders();
+      } else {
+        wrapper.style.display = "none";
+        btn.innerHTML = '<i class="fa-solid fa-map"></i> Show Map View';
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-secondary");
+      }
+    }
+
+    function renderMapPins(activeProviders) {
+      const canvas = document.getElementById("map-canvas");
+      canvas.innerHTML = `
+        <div style="position: absolute; bottom: 10px; left: 10px; background: var(--bg-card); padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid var(--border-color);">
+          <i class="fa-solid fa-location-crosshairs" style="color:var(--accent-color);"></i> Simulated Area Map View
+        </div>
+      `;
+
+      activeProviders.slice(0, 12).forEach((p, idx) => {
+        // Deterministic positioning
+        const x = 10 + ((p.price * idx) % 80);
+        const y = 15 + ((p.experience * 12 + idx * 8) % 70);
+        
+        const pin = document.createElement("div");
+        pin.className = "map-pin";
+        pin.style.left = `${x}%`;
+        pin.style.top = `${y}%`;
+        pin.onclick = () => openProfileModal(p.id);
+        pin.innerHTML = `
+          <i class="fa-solid fa-location-dot"></i>
+          <span class="map-pin-label">${p.name} (Rs. ${p.price}/hr)</span>
+        `;
+        canvas.appendChild(pin);
+      });
+    }
+
+    // Provider profile detail modal
+    function openProfileModal(providerId) {
+      selectedModalProviderId = providerId;
+      const p = providers.find(item => item.id === providerId);
+      if (!p) return;
+
+      document.getElementById("modal-name").innerHTML = `${p.name} ${p.verified ? `<i class="fa-solid fa-circle-check verified-badge" title="Verified Expert"></i>` : ""}`;
+      document.getElementById("modal-category").innerText = p.category;
+      document.getElementById("modal-rating").innerText = p.rating;
+      document.getElementById("modal-reviews-count").innerText = `(${p.reviewsCount} reviews)`;
+      document.getElementById("modal-avatar").src = p.avatar;
+      document.getElementById("modal-description").innerText = p.description;
+      document.getElementById("modal-experience").innerText = `${p.experience} Years`;
+      document.getElementById("modal-rate").innerText = `Rs. ${p.price} / hr`;
+      document.getElementById("modal-location").innerText = `${p.area}, ${p.city}`;
+      document.getElementById("booking-hourly-rate").innerText = `Rs. ${p.price}`;
+
+      // Skills
+      const skillsContainer = document.getElementById("modal-skills-container");
+      skillsContainer.innerHTML = "";
+      p.skills.forEach(s => {
+        skillsContainer.innerHTML += `<span class="skill-badge">${s}</span>`;
+      });
+
+      // Portfolio
+      const portfolioContainer = document.getElementById("modal-portfolio-container");
+      portfolioContainer.innerHTML = "";
+      p.portfolio.forEach(img => {
+        portfolioContainer.innerHTML += `
+          <div class="portfolio-item">
+            <img src="${img}" alt="Work Portfolio Item">
+          </div>
+        `;
+      });
+
+      // Reset Booking form values
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById("booking-date").value = tomorrow.toISOString().split("T")[0];
+      document.getElementById("booking-duration").value = 2;
+      document.getElementById("booking-notes").value = "";
+      calculateBookingCosts();
+
+      // Social Links
+      document.getElementById("modal-whatsapp-btn").href = `https://wa.me/${p.whatsapp}?text=Hi%20${encodeURIComponent(p.name)},%20I%20saw%20your%20profile%20on%20ServiceHub%20and%20wanted%20to%20inquire%20about%20your%20services.`;
+
+      // Render Reviews List
+      renderProfileReviews(p.id);
+
+      // Open Modal
+      document.getElementById("profile-modal").classList.add("active");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profile-modal").classList.remove("active");
+    }
+
+    function switchModalTab(tabId, btnElement) {
+      const container = btnElement.parentElement;
+      container.querySelectorAll(".modal-tab-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      
+      const modal = container.closest(".modal-container");
+      modal.querySelectorAll(".tab-content").forEach(tc => tc.classList.remove("active"));
+      modal.querySelector(`#modal-tab-${tabId}`).classList.add("active");
+    }
+
+    function renderProfileReviews(providerId) {
+      const list = document.getElementById("modal-reviews-list");
+      list.innerHTML = "";
+      
+      const provReviews = reviews.filter(r => r.providerId === providerId);
+      
+      if (provReviews.length === 0) {
+        list.innerHTML = `<p style="color:var(--text-muted); font-size:13px;">No reviews yet. Be the first to hire and review this expert!</p>`;
+      } else {
+        provReviews.forEach(r => {
+          let stars = "";
+          for (let s = 1; s <= 5; s++) {
+            stars += `<i class="fa-solid fa-star ${s <= r.rating ? 'star-icon' : ''}"></i> `;
+          }
+
+          list.innerHTML += `
+            <div class="review-item">
+              <div class="review-header">
+                <span class="review-reviewer">${r.reviewer}</span>
+                <span class="review-date">${r.createdAt}</span>
+              </div>
+              <div class="review-rating">${stars}</div>
+              <p class="review-comment">${r.comment}</p>
+            </div>
+          `;
+        });
+      }
+    }
+
+    // Star rating selector logic
+    document.querySelectorAll("#star-selector i").forEach(star => {
+      star.onclick = () => {
+        const val = parseInt(star.getAttribute("data-val"));
+        document.getElementById("review-rating-value").value = val;
+        
+        document.querySelectorAll("#star-selector i").forEach(s => {
+          const sVal = parseInt(s.getAttribute("data-val"));
+          if (sVal <= val) {
+            s.classList.add("active");
+          } else {
+            s.classList.remove("active");
+          }
+        });
+      };
+    });
+
+    function submitUserReview() {
+      const rating = parseInt(document.getElementById("review-rating-value").value);
+      const comment = document.getElementById("review-comment-value").value.trim();
+      
+      if (!comment) {
+        alert("Please write a short comment about your service experience.");
+        return;
+      }
+
+      const p = providers.find(item => item.id === selectedModalProviderId);
+      if (!p) return;
+
+      const newReview = {
+        id: `rev-${reviews.length + 1}`,
+        providerId: p.id,
+        reviewer: "Ali Raza", // Mocked client name
+        rating,
+        comment,
+        createdAt: new Date().toISOString().split("T")[0]
+      };
+
+      reviews.unshift(newReview);
+      localStorage.setItem("sh_reviews", JSON.stringify(reviews));
+
+      // Recalculate provider aggregate rating
+      const provReviews = reviews.filter(r => r.providerId === p.id);
+      const avg = provReviews.reduce((sum, r) => sum + r.rating, 0) / provReviews.length;
+      p.rating = parseFloat(avg.toFixed(1));
+      p.reviewsCount = provReviews.length;
+      
+      // Save changes
+      const pIdx = providers.findIndex(item => item.id === p.id);
+      providers[pIdx] = p;
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      // UI updates
+      document.getElementById("review-comment-value").value = "";
+      document.getElementById("modal-rating").innerText = p.rating;
+      document.getElementById("modal-reviews-count").innerText = `(${p.reviewsCount} reviews)`;
+      
+      renderProfileReviews(p.id);
+      showToast("Review Posted", "Thank you! Your feedback helps keep the marketplace transparent.");
+    }
+
+    // Booking system core logic
+    function calculateBookingCosts() {
+      const p = providers.find(item => item.id === selectedModalProviderId);
+      if (!p) return;
+
+      const hours = parseInt(document.getElementById("booking-duration").value) || 1;
+      const basePrice = p.price * hours;
+      const securityFee = 150;
+      const total = basePrice + securityFee;
+
+      document.getElementById("booking-hours-label").innerText = `Rs. ${p.price.toLocaleString()} x ${hours} hour${hours > 1 ? 's' : ''}`;
+      document.getElementById("booking-base-total").innerText = `Rs. ${basePrice.toLocaleString()}`;
+      document.getElementById("booking-grand-total").innerText = `Rs. ${total.toLocaleString()}`;
+    }
+
+    function confirmServiceBooking() {
+      const p = providers.find(item => item.id === selectedModalProviderId);
+      if (!p) return;
+
+      const bDate = document.getElementById("booking-date").value;
+      const bTime = document.getElementById("booking-time").value;
+      const bNotes = document.getElementById("booking-notes").value;
+      const hours = parseInt(document.getElementById("booking-duration").value) || 1;
+      
+      if (!bDate) {
+        alert("Please select a date for your booking.");
+        return;
+      }
+
+      const newBooking = {
+        id: `BK-${1000 + bookings.length + 1}`,
+        providerId: p.id,
+        providerName: p.name,
+        category: p.category,
+        date: bDate,
+        time: bTime,
+        notes: bNotes || "No extra requirements provided.",
+        status: "pending",
+        duration: hours,
+        rate: p.price,
+        total: (p.price * hours) + 150,
+        customerName: "Ali Raza"
+      };
+
+      bookings.unshift(newBooking);
+      localStorage.setItem("sh_bookings", JSON.stringify(bookings));
+
+      // Send simulated push notification alert
+      setTimeout(() => {
+        triggerLiveNotification(
+          "Booking Placed",
+          `Waiting for confirmation from ${p.name} for ${p.category} services.`
+        );
+      }, 1000);
+
+      closeProfileModal();
+      showToast("Booking Successful!", "Your request has been sent to the service provider. Track it in your dashboard.");
+      switchView("dashboard");
+    }
+
+    function openBookingTabFromCard(providerId) {
+      openProfileModal(providerId);
+      // Wait for focus
+      setTimeout(() => {
+        document.getElementById("booking-date").focus();
+      }, 150);
+    }
+
+    // Dashboard tabs helper
+    function switchDashboardTab(role, tabId, btnElement) {
+      const container = btnElement.parentElement;
+      container.querySelectorAll(".modal-tab-btn").forEach(btn => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      
+      // Hide all panels of this dashboard
+      if (role === "customer") {
+        document.getElementById("cust-tab-bookings").classList.remove("active");
+        document.getElementById("cust-tab-favs").classList.remove("active");
+        document.getElementById("cust-tab-chat").classList.remove("active");
+        document.getElementById(`cust-tab-${tabId}`).classList.add("active");
+      } else if (role === "provider") {
+        document.getElementById("prov-tab-bookings").classList.remove("active");
+        document.getElementById("prov-tab-gallery").classList.remove("active");
+        document.getElementById("prov-tab-subscription").classList.remove("active");
+        document.getElementById(`prov-tab-${tabId}`).classList.add("active");
+      } else if (role === "admin") {
+        document.getElementById("admin-tab-verify").classList.remove("active");
+        document.getElementById("admin-tab-users").classList.remove("active");
+        document.getElementById("admin-tab-payments").classList.remove("active");
+        document.getElementById("admin-tab-audit").classList.remove("active");
+        document.getElementById(`admin-tab-${tabId}`).classList.add("active");
+      }
+    }
+
+    // Customer dashboard implementation
+    function loadCustomerDashboard() {
+      // 1. Set elements visibility
+      document.getElementById("dashboard-customer-view").style.display = "block";
+      document.getElementById("dashboard-provider-view").style.display = "none";
+      document.getElementById("dashboard-admin-view").style.display = "none";
+
+      // 2. Load Stats
+      const custBookings = bookings.filter(b => b.customerName === "Ali Raza");
+      const activeFavs = providers.filter(p => favorites.includes(p.id));
+      const totalSpend = custBookings.filter(b => b.status === "completed").reduce((sum, b) => sum + b.total, 0);
+
+      document.getElementById("cust-stat-bookings").innerText = custBookings.length;
+      document.getElementById("cust-stat-favs").innerText = favorites.length;
+      document.getElementById("cust-stat-spend").innerText = `Rs. ${totalSpend.toLocaleString()}`;
+
+      // 3. Render Bookings List
+      const bookingsTable = document.getElementById("customer-bookings-list");
+      bookingsTable.innerHTML = "";
+
+      if (custBookings.length === 0) {
+        bookingsTable.innerHTML = `<tr><td colspan="7" class="empty-state-text" style="text-align:center;">No bookings found. Try hiring a professional provider.</td></tr>`;
+      } else {
+        custBookings.forEach(b => {
+          const actionBtn = b.status === "pending" 
+            ? `<button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="cancelBooking('${b.id}')">Cancel</button>`
+            : (b.status === "completed" 
+                ? `<button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="openProfileModal('${b.providerId}')">Review Pro</button>` 
+                : `<span style="font-size:11px; color:var(--text-muted);">None</span>`);
+
+          bookingsTable.innerHTML += `
+            <tr>
+              <td><strong>${b.id}</strong></td>
+              <td>${b.providerName}</td>
+              <td><span class="provider-category" style="font-size:11px;">${b.category}</span></td>
+              <td>${b.date} &bull; ${b.time}</td>
+              <td><strong>Rs. ${b.total.toLocaleString()}</strong></td>
+              <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+              <td>${actionBtn}</td>
+            </tr>
+          `;
+        });
+      }
+
+      // 4. Render Favorites
+      const favList = document.getElementById("customer-favorites-list");
+      favList.innerHTML = "";
+      if (activeFavs.length === 0) {
+        favList.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon"><i class="fa-solid fa-heart-broken"></i></div>
+            <div class="empty-state-text">No favorites added yet. Bookmark service cards.</div>
+          </div>
+        `;
+      } else {
+        activeFavs.forEach(p => {
+          favList.appendChild(renderProviderCardHTML(p));
+        });
+      }
+
+      // 5. Initialize Live Chats
+      renderChatInbox();
+    }
+
+    function cancelBooking(bookingId) {
+      if (!confirm("Are you sure you want to cancel this service booking?")) return;
+      const bIdx = bookings.findIndex(b => b.id === bookingId);
+      if (bIdx !== -1) {
+        bookings[bIdx].status = "cancelled";
+        localStorage.setItem("sh_bookings", JSON.stringify(bookings));
+        
+        // Audit log entry
+        addAuditLog("Ali Raza (Customer)", `Cancelled booking order ${bookingId}`);
+
+        loadCustomerDashboard();
+        showToast("Booking Cancelled", "Your booking request has been cancelled.");
+      }
+    }
+
+    // Provider dashboard implementation
+    function loadProviderDashboard(providerId) {
+      // Toggle views
+      document.getElementById("dashboard-customer-view").style.display = "none";
+      document.getElementById("dashboard-provider-view").style.display = "block";
+      document.getElementById("dashboard-admin-view").style.display = "none";
+
+      const p = providers.find(item => item.id === providerId);
+      if (!p) return;
+
+      currentProviderId = p.id;
+      
+      // Update switcher dropdown content
+      const switcher = document.getElementById("provider-switcher");
+      switcher.innerHTML = "";
+      providers.slice(0, 10).forEach(prov => {
+        switcher.innerHTML += `<option value="${prov.id}" ${prov.id === p.id ? 'selected' : ''}>${prov.name} (${prov.category})</option>`;
+      });
+
+      // Update basic fields
+      document.getElementById("provider-dash-name").innerText = `${p.name} (${p.category})`;
+      document.getElementById("prov-stat-rating").innerText = p.rating;
+      document.getElementById("current-subscription-tier").innerText = p.plan.toUpperCase() + " PLAN";
+
+      const toggleBtn = document.getElementById("provider-availability-toggle");
+      toggleBtn.innerText = p.availability === "online" ? "Online" : "Offline";
+      if (p.availability === "online") {
+        toggleBtn.className = "btn btn-primary";
+      } else {
+        toggleBtn.className = "btn btn-secondary";
+      }
+
+      // Load specific orders
+      const provBookings = bookings.filter(b => b.providerId === p.id);
+      const earnings = provBookings.filter(b => b.status === "completed").reduce((sum, b) => sum + (b.total - 150), 0);
+      const activeRequests = provBookings.filter(b => b.status === "pending" || b.status === "approved").length;
+
+      document.getElementById("prov-stat-earnings").innerText = `Rs. ${earnings.toLocaleString()}`;
+      document.getElementById("prov-stat-bookings").innerText = activeRequests;
+
+      // Render Orders list
+      const bookingsTable = document.getElementById("provider-bookings-list");
+      bookingsTable.innerHTML = "";
+
+      if (provBookings.length === 0) {
+        bookingsTable.innerHTML = `<tr><td colspan="7" class="empty-state-text" style="text-align:center;">No booking orders assigned yet. Check your availability status.</td></tr>`;
+      } else {
+        provBookings.forEach(b => {
+          let actionBtns = `<span style="color:var(--text-muted); font-size:11px;">Completed</span>`;
+          if (b.status === "pending") {
+            actionBtns = `
+              <button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="updateBookingStatus('${b.id}', 'approved')">Accept</button>
+              <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="updateBookingStatus('${b.id}', 'cancelled')">Reject</button>
+            `;
+          } else if (b.status === "approved") {
+            actionBtns = `
+              <button class="btn btn-primary" style="padding:4px 8px; font-size:11px; background-color:var(--success);" onclick="updateBookingStatus('${b.id}', 'completed')">Complete</button>
+            `;
+          } else if (b.status === "cancelled") {
+            actionBtns = `<span style="color:var(--danger); font-size:11px;">Cancelled</span>`;
+          }
+
+          bookingsTable.innerHTML += `
+            <tr>
+              <td><strong>${b.id}</strong></td>
+              <td>${b.customerName}</td>
+              <td>Lahore &bull; Clifton</td>
+              <td>${b.date} &bull; ${b.time}</td>
+              <td><span style="font-size:12px; color:var(--text-muted);">${b.notes}</span></td>
+              <td><span class="status-badge status-${b.status}">${b.status}</span></td>
+              <td><div style="display:flex; gap:6px;">${actionBtns}</div></td>
+            </tr>
+          `;
+        });
+      }
+
+      // Render Portfolio images
+      const portfolioList = document.getElementById("provider-portfolio-list");
+      portfolioList.innerHTML = "";
+      p.portfolio.forEach((img, idx) => {
+        portfolioList.innerHTML += `
+          <div class="portfolio-item" style="position:relative;">
+            <img src="${img}" alt="Portfolio">
+            <button class="btn btn-danger btn-icon" onclick="deletePortfolioItem(${idx})" style="position:absolute; bottom:6px; right:6px; padding:4px; font-size:10px;"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+      });
+
+      // Render Chart
+      renderEarningsChart();
+    }
+
+    function toggleProviderAvailability() {
+      const p = providers.find(item => item.id === currentProviderId);
+      if (!p) return;
+      
+      p.availability = p.availability === "online" ? "offline" : "online";
+      
+      // Save changes
+      const pIdx = providers.findIndex(item => item.id === p.id);
+      providers[pIdx] = p;
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      loadProviderDashboard(p.id);
+      showToast("Availability Updated", `Status changed to ${p.availability.toUpperCase()}.`);
+    }
+
+    function updateBookingStatus(bookingId, status) {
+      const bIdx = bookings.findIndex(b => b.id === bookingId);
+      if (bIdx !== -1) {
+        bookings[bIdx].status = status;
+        localStorage.setItem("sh_bookings", JSON.stringify(bookings));
+        
+        // Log to platform audits
+        const p = providers.find(item => item.id === currentProviderId);
+        addAuditLog(p ? p.name : "Provider", `Updated booking status of ${bookingId} to ${status}`);
+
+        // Live push alert
+        triggerLiveNotification(
+          `Booking Update`,
+          `Booking ${bookingId} has been updated to status: ${status.toUpperCase()}.`
+        );
+
+        loadProviderDashboard(currentProviderId);
+        showToast("Order Updated", `Booking request has been marked as ${status}.`);
+      }
+    }
+
+    function deletePortfolioItem(index) {
+      const p = providers.find(item => item.id === currentProviderId);
+      if (!p) return;
+
+      p.portfolio.splice(index, 1);
+      
+      const pIdx = providers.findIndex(item => item.id === p.id);
+      providers[pIdx] = p;
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      loadProviderDashboard(p.id);
+      showToast("Portfolio Updated", "Work project photo deleted successfully.");
+    }
+
+    function simulatePortfolioUpload() {
+      const url = prompt("Enter a simulated image URL (e.g. Unsplash URL):", "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400");
+      if (!url) return;
+
+      const p = providers.find(item => item.id === currentProviderId);
+      if (!p) return;
+
+      p.portfolio.push(url);
+      
+      const pIdx = providers.findIndex(item => item.id === p.id);
+      providers[pIdx] = p;
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      loadProviderDashboard(p.id);
+      showToast("Image Uploaded", "New project image published to your client-facing portfolio gallery.");
+    }
+
+    function simulateUpgrade(plan) {
+      const p = providers.find(item => item.id === currentProviderId);
+      if (!p) return;
+
+      const prices = { "free": 0, "premium": 1500, "featured": 3000 };
+      const amount = prices[plan];
+
+      if (amount > 0) {
+        const confirmPay = confirm(`Simulate transaction of Rs. ${amount.toLocaleString()} using Stripe/Easypaisa/JazzCash gateway?`);
+        if (!confirmPay) return;
+      }
+
+      p.plan = plan;
+      p.featured = plan === "featured";
+      
+      const pIdx = providers.findIndex(item => item.id === p.id);
+      providers[pIdx] = p;
+      localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+      // Transaction log entry
+      if (amount > 0) {
+        addPaymentLog(
+          `TXN-${Math.floor(100000 + Math.random() * 900000)}`,
+          `Upgrade Plan (${plan.toUpperCase()})`,
+          amount,
+          "Stripe (Simulated)"
+        );
+      }
+
+      loadProviderDashboard(p.id);
+      showToast("Plan Activated", `Subscription package successfully upgraded to ${plan.toUpperCase()} tier.`);
+    }
+
+    // Chart.js renderer
+    let earningsChartInstance = null;
+    function renderEarningsChart() {
+      const canvas = document.getElementById("providerEarningsChart");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      
+      if (earningsChartInstance) {
+        earningsChartInstance.destroy();
+      }
+
+      // Generate random mock analytics depending on selected provider
+      const earningsData = Array(6).fill(0).map((_, i) => 8000 + ((currentProviderId.charCodeAt(currentProviderId.length-1) * (i + 1) * 3200) % 15000));
+
+      earningsChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Monthly Earnings (Rs.)',
+            data: earningsData,
+            backgroundColor: 'rgba(2, 132, 199, 0.65)',
+            borderColor: 'rgb(2, 132, 199)',
+            borderWidth: 1.5,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { grid: { color: 'rgba(0,0,0,0.05)' } }
+          }
+        }
+      });
+    }
+
+    // Live Simulated Notifications Dropdown
+    document.getElementById("notif-dropdown-btn").onclick = (e) => {
+      e.stopPropagation();
+      document.getElementById("notifications-dropdown").classList.toggle("active");
+    };
+
+    window.onclick = () => {
+      document.getElementById("notifications-dropdown").classList.remove("active");
+      document.getElementById("navbar-links").classList.remove("active");
+    };
+
+    document.getElementById("notifications-dropdown").onclick = (e) => {
+      e.stopPropagation();
+    };
+
+    document.getElementById("mobile-toggle").onclick = (e) => {
+      e.stopPropagation();
+      document.getElementById("navbar-links").classList.toggle("active");
+    };
+
+    function updateNotificationsBadge() {
+      const unreadCount = notifications.filter(n => !n.read).length;
+      const badge = document.getElementById("notif-count-badge");
+      badge.innerText = unreadCount;
+      badge.style.display = unreadCount > 0 ? "block" : "none";
+
+      // Render items inside list dropdown
+      const list = document.getElementById("notifications-dropdown-list");
+      list.innerHTML = "";
+
+      if (notifications.length === 0) {
+        list.innerHTML = `<div class="empty-state-text" style="padding:16px; text-align:center;">No notifications.</div>`;
+      } else {
+        notifications.forEach(n => {
+          list.innerHTML += `
+            <div class="dropdown-item" style="opacity: ${n.read ? '0.6' : '1'};">
+              <div class="dropdown-item-content">
+                <h5>${n.title}</h5>
+                <p>${n.body}</p>
+                <span>${n.time}</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+
+    function markAllNotificationsRead() {
+      notifications.forEach(n => n.read = true);
+      localStorage.setItem("sh_notifications", JSON.stringify(notifications));
+      updateNotificationsBadge();
+    }
+
+    function triggerLiveNotification(title, body) {
+      const id = `nt-${notifications.length + 1}`;
+      const newNotif = {
+        id,
+        title,
+        body,
+        time: "Just now",
+        read: false
+      };
+
+      notifications.unshift(newNotif);
+      localStorage.setItem("sh_notifications", JSON.stringify(notifications));
+      updateNotificationsBadge();
+
+      // Audio simulation visual effect
+      showToast(title, body);
+    }
+
+    // Toast alerts helper
+    function showToast(title, message) {
+      const container = document.getElementById("toast-container");
+      const card = document.createElement("div");
+      card.className = "toast-card";
+      
+      card.innerHTML = `
+        <div class="toast-icon"><i class="fa-solid fa-bell"></i></div>
+        <div class="toast-content">
+          <h4>${title}</h4>
+          <p>${message}</p>
+        </div>
+        <button class="toast-close" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+      `;
+
+      container.appendChild(card);
+      setTimeout(() => {
+        card.remove();
+      }, 5000);
+    }
+
+    // Chat logic module
+    function renderChatInbox() {
+      const list = document.getElementById("chat-inbox-list");
+      list.innerHTML = "";
+
+      // List all threads containing customer conversations
+      const activeConversations = Object.keys(chatMessages);
+      
+      if (activeConversations.length === 0) {
+        list.innerHTML = `<p style="padding:16px; text-align:center; font-size:12px; color:var(--text-muted);">No messages yet.</p>`;
+        return;
+      }
+
+      activeConversations.forEach(threadKey => {
+        const pId = threadKey.replace("chat_customer_", "");
+        const p = providers.find(item => item.id === pId);
+        if (!p) return;
+
+        const msgs = chatMessages[threadKey];
+        const lastMsg = msgs[msgs.length - 1];
+
+        const item = document.createElement("div");
+        item.className = `chat-list-item ${activeChatPartnerId === p.id ? 'active' : ''}`;
+        item.onclick = () => selectChatConversation(p.id);
+
+        item.innerHTML = `
+          <img class="chat-list-avatar" src="${p.avatar}" alt="${p.name}">
+          <div class="chat-list-info">
+            <div class="chat-list-name">${p.name}</div>
+            <div class="chat-list-lastmsg">${lastMsg ? lastMsg.text : ''}</div>
+          </div>
+          <div class="chat-list-meta">
+            <span class="chat-list-time">${lastMsg ? lastMsg.time : ''}</span>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function selectChatConversation(providerId) {
+      activeChatPartnerId = providerId;
+      const p = providers.find(item => item.id === providerId);
+      if (!p) return;
+
+      // Show headers and inputs
+      document.getElementById("active-chat-header").style.visibility = "visible";
+      document.getElementById("chat-input-wrapper").style.visibility = "visible";
+
+      document.getElementById("active-chat-avatar").src = p.avatar;
+      document.getElementById("active-chat-name").innerText = p.name;
+      
+      const statusClass = p.availability === "online" ? "Online" : "Offline";
+      document.getElementById("active-chat-status").innerText = statusClass;
+
+      renderConversationMessages();
+      renderChatInbox();
+    }
+
+    function renderConversationMessages() {
+      const container = document.getElementById("chat-messages-container");
+      container.innerHTML = "";
+
+      const threadId = `chat_customer_${activeChatPartnerId}`;
+      const msgs = chatMessages[threadId] || [];
+
+      if (msgs.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon"><i class="fa-solid fa-comments"></i></div>
+            <div class="empty-state-text">No conversation history. Send a message to get started!</div>
+          </div>
+        `;
+        return;
+      }
+
+      msgs.forEach(m => {
+        const isSent = m.sender === "customer";
+        
+        container.innerHTML += `
+          <div class="chat-bubble ${isSent ? 'chat-bubble-sent' : 'chat-bubble-received'}">
+            ${m.text}
+            <span class="chat-msg-time">${m.time}</span>
+          </div>
+        `;
+      });
+
+      // Scroll to bottom
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleChatKeyPress(event) {
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chat-input-message");
+      const text = input.value.trim();
+      if (!text || !activeChatPartnerId) return;
+
+      const threadId = `chat_customer_${activeChatPartnerId}`;
+      if (!chatMessages[threadId]) {
+        chatMessages[threadId] = [];
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      chatMessages[threadId].push({
+        sender: "customer",
+        text,
+        time: timeStr
+      });
+
+      localStorage.setItem("sh_chat", JSON.stringify(chatMessages));
+      input.value = "";
+      
+      renderConversationMessages();
+      renderChatInbox();
+
+      // Simulate provider auto response after 1.5s
+      const p = providers.find(item => item.id === activeChatPartnerId);
+      if (!p) return;
+
+      const indicator = document.getElementById("chat-typing-indicator");
+      document.getElementById("typing-text").innerText = `${p.name} is typing...`;
+      
+      setTimeout(() => {
+        indicator.style.display = "flex";
+        const container = document.getElementById("chat-messages-container");
+        container.scrollTop = container.scrollHeight;
+      }, 600);
+
+      setTimeout(() => {
+        indicator.style.display = "none";
+        
+        const replies = [
+          "Thank you for contacting me. I can certainly help you with this project.",
+          "I have read your notes. Let me review my schedule and update you.",
+          "Sure! What specific date and timing are you looking for?",
+          "I am available to start work. Please place the formal booking on the platform."
+        ];
+        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+        chatMessages[threadId].push({
+          sender: "provider",
+          text: randomReply,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+
+        localStorage.setItem("sh_chat", JSON.stringify(chatMessages));
+        renderConversationMessages();
+        renderChatInbox();
+
+        triggerLiveNotification(
+          "New Message Received",
+          `${p.name}: "${randomReply.substring(0, 30)}..."`
+        );
+      }, 2500);
+    }
+
+    function initiateDashboardChat() {
+      if (!selectedModalProviderId) return;
+      
+      const threadId = `chat_customer_${selectedModalProviderId}`;
+      if (!chatMessages[threadId]) {
+        chatMessages[threadId] = [
+          { sender: "provider", text: "Hello! How can I assist you today?", time: "Just now" }
+        ];
+        localStorage.setItem("sh_chat", JSON.stringify(chatMessages));
+      }
+
+      closeProfileModal();
+      switchView("dashboard");
+      
+      // Select the chat tab
+      const tabBtns = document.querySelectorAll(".modal-tab-btn");
+      tabBtns.forEach(btn => {
+        if (btn.innerText.includes("Chat")) {
+          btn.click();
+        }
+      });
+
+      selectChatConversation(selectedModalProviderId);
+    }
+
+    // Admin Panel Logic
+    let adminAuditLogs = [
+      { id: "LOG-1", user: "System", action: "Seeded 40 professional experts and locations", time: "2 hrs ago" },
+      { id: "LOG-2", user: "System", action: "Initialized secure payment gateway integration", time: "2 hrs ago" }
+    ];
+    let adminPayments = [
+      { id: "TXN-827361", ref: "BK-1002", amount: 2550, method: "Easypaisa", status: "completed", time: "1 hr ago" },
+      { id: "TXN-902381", ref: "BK-1005", amount: 1850, method: "Stripe", status: "completed", time: "30 mins ago" }
+    ];
+
+    function loadAdminDashboard() {
+      // Toggle visibility
+      document.getElementById("dashboard-customer-view").style.display = "none";
+      document.getElementById("dashboard-provider-view").style.display = "none";
+      document.getElementById("dashboard-admin-view").style.display = "block";
+
+      // Load Stats counts
+      const totalUsers = providers.length;
+      const verifiedUsers = providers.filter(p => p.verified).length;
+      const unverifiedCount = providers.filter(p => !p.verified).length;
+      const totalVolume = bookings.filter(b => b.status === "completed").reduce((sum, b) => sum + b.total, 0) + adminPayments.reduce((sum, p) => sum + p.amount, 0);
+
+      document.getElementById("admin-stat-users").innerText = totalUsers;
+      document.getElementById("admin-stat-verified").innerText = verifiedUsers;
+      document.getElementById("admin-stat-pending").innerText = unverifiedCount;
+      document.getElementById("admin-stat-volume").innerText = `Rs. ${totalVolume.toLocaleString()}`;
+
+      // Render Verification Queue
+      renderAdminVerificationQueue();
+
+      // Render Users management list
+      renderAdminUsersList();
+
+      // Render transactions log
+      renderAdminPaymentsList();
+
+      // Render Audits log
+      renderAdminAuditList();
+    }
+
+    function renderAdminVerificationQueue() {
+      const queueList = document.getElementById("admin-verification-list");
+      queueList.innerHTML = "";
+
+      const unverified = providers.filter(p => !p.verified);
+      if (unverified.length === 0) {
+        queueList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon" style="color:var(--success);"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="empty-state-text">No pending verifications. All providers verified!</div>
+          </div>
+        `;
+        return;
+      }
+
+      unverified.forEach(p => {
+        queueList.innerHTML += `
+          <div class="admin-verification-card">
+            <div class="verification-provider-info">
+              <img class="verification-provider-avatar" src="${p.avatar}" alt="Avatar">
+              <div>
+                <div class="verification-provider-name">${p.name}</div>
+                <div class="verification-provider-category">${p.category} &bull; ${p.city}</div>
+                <div class="verification-documents">
+                  <a href="#" class="verification-doc-link" onclick="event.preventDefault(); alert('CNIC Doc: ${p.name.replace(" ", "_")}_CNIC.pdf');"><i class="fa-solid fa-file-pdf"></i> CNIC.pdf</a>
+                  <a href="#" class="verification-doc-link" onclick="event.preventDefault(); alert('Trade License Certificate ID #LIC-${p.price * 8}');"><i class="fa-solid fa-file-shield"></i> License_Cert.pdf</a>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-primary" style="padding: 6px 12px; font-size:12px;" onclick="approveProviderVerification('${p.id}')">Approve & Verify</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function approveProviderVerification(providerId) {
+      const pIdx = providers.findIndex(item => item.id === providerId);
+      if (pIdx !== -1) {
+        providers[pIdx].verified = true;
+        localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+        // Add audit logs
+        addAuditLog("Admin Portal", `Approved credentials and verified provider ${providers[pIdx].name}`);
+
+        // Trigger push alert
+        triggerLiveNotification(
+          "Provider Verified",
+          `${providers[pIdx].name} verification badge activated.`
+        );
+
+        loadAdminDashboard();
+        showToast("Account Verified", "Verification status updated. Provider can now receive premium verified orders.");
+      }
+    }
+
+    function renderAdminUsersList() {
+      const list = document.getElementById("admin-users-list");
+      list.innerHTML = "";
+
+      providers.slice(0, 15).forEach(p => {
+        const isSuspended = p.rating < 4.0;
+        const statusSpan = isSuspended 
+          ? `<span class="status-badge status-cancelled">Suspended</span>` 
+          : `<span class="status-badge status-completed">Active</span>`;
+        
+        const actionBtn = isSuspended 
+          ? `<button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="toggleUserStatus('${p.id}', false)">Activate</button>`
+          : `<button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="toggleUserStatus('${p.id}', true)">Suspend</button>`;
+
+        list.innerHTML += `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.name}</td>
+            <td>${p.email}</td>
+            <td><span class="provider-category" style="font-size:11px;">${p.category}</span></td>
+            <td>${p.city}</td>
+            <td><span style="font-size:11px; text-transform:uppercase; font-weight:700;">${p.plan}</span></td>
+            <td>${statusSpan}</td>
+            <td>${actionBtn}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function toggleUserStatus(providerId, suspend) {
+      const pIdx = providers.findIndex(item => item.id === providerId);
+      if (pIdx !== -1) {
+        // Mocking suspension setting by shifting rating
+        providers[pIdx].rating = suspend ? 3.5 : 4.6;
+        localStorage.setItem("sh_providers", JSON.stringify(providers));
+
+        addAuditLog("Admin Portal", `${suspend ? 'Suspended' : 'Re-activated'} user account of ${providers[pIdx].name}`);
+
+        loadAdminDashboard();
+        showToast("Status Updated", `Provider account has been ${suspend ? 'suspended' : 'activated'}.`);
+      }
+    }
+
+    function renderAdminPaymentsList() {
+      const list = document.getElementById("admin-payments-list");
+      list.innerHTML = "";
+
+      adminPayments.forEach(p => {
+        list.innerHTML += `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.ref}</td>
+            <td><strong>Rs. ${p.amount.toLocaleString()}</strong></td>
+            <td>${p.method}</td>
+            <td><span class="status-badge status-completed">${p.status}</span></td>
+            <td>${p.time}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderAdminAuditList() {
+      const list = document.getElementById("admin-audit-list");
+      list.innerHTML = "";
+
+      adminAuditLogs.forEach(log => {
+        list.innerHTML += `
+          <tr>
+            <td><span style="color:var(--text-muted); font-size:11px;">${log.id}</span></td>
+            <td><strong>${log.user}</strong></td>
+            <td>${log.action}</td>
+            <td><span style="color:var(--text-muted); font-size:11px;">${log.time}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    function addAuditLog(user, action) {
+      const log = {
+        id: `LOG-${adminAuditLogs.length + 1}`,
+        user,
+        action,
+        time: "Just now"
+      };
+      adminAuditLogs.unshift(log);
+    }
+
+    function addPaymentLog(id, ref, amount, method) {
+      const payment = {
+        id,
+        ref,
+        amount,
+        method,
+        status: "completed",
+        time: "Just now"
+      };
+      adminPayments.unshift(payment);
+    }
+
+    // Real-time notification simulator loop
+    let simulationTimer = null;
+    function startRealTimeSimulation() {
+      if (simulationTimer) clearInterval(simulationTimer);
+      
+      const sampleAlerts = [
+        { title: "Partner Status Online", body: "Zahid Khan (AC Technician) is now online in Karachi." },
+        { title: "Booking Requested", body: "New booking request submitted for Ayesha Khan (Cleaning)." },
+        { title: "Pro Completed Job", body: "Tariq Jamil completed job #BK-1002 in Gulberg, Lahore." },
+        { title: "Partner verified", body: "Babar Azam (Painter) successfully verified documents." }
+      ];
+
+      simulationTimer = setInterval(() => {
+        // Only run if not in admin tab to prevent annoying changes during audits
+        if (currentUserRole !== "admin") {
+          const alert = sampleAlerts[Math.floor(Math.random() * sampleAlerts.length)];
+          triggerLiveNotification(alert.title, alert.body);
+        }
+      }, 55000); // Trigger every 55 seconds
+    }
+
+    // App Initialization
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      
+      renderLandingCategories();
+      renderLandingFeatured();
+      
+      startRealTimeSimulation();
+
+      // Theme toggle click handler
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+    });
+  </script>
+</body>
+</html>

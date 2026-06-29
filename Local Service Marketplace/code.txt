@@ -1,0 +1,579 @@
+Create a COMPLETE PROFESSIONAL SINGLE-FILE web application.
+
+IMPORTANT RULES:
+- EVERYTHING must be inside ONE file only.
+- Do NOT create multiple files.
+- Do NOT create separate CSS files.
+- Do NOT create separate JavaScript files.
+- Put HTML, CSS and JavaScript inside a single index.html file.
+- The entire project must run by simply opening index.html in a browser.
+- No build process.
+- No npm.
+- No installation required.
+- No backend required.
+- Use localStorage for data persistence.
+- Use modern vanilla JavaScript.
+- Use responsive design for mobile, tablet and desktop.
+- Use professional animations and transitions.
+- Use glassmorphism and modern UI.
+- Use Font Awesome CDN.
+- Use Google Fonts CDN.
+- Use Chart.js CDN where needed.
+- Code must be clean, commented and production quality.
+
+PROJECT:
+
+Build a premium local services marketplace called "ServiceHub".
+
+MAIN FEATURES:
+
+1. Landing Page
+- Modern hero section
+- Search bar
+- Popular categories
+- Statistics section
+- Testimonials
+- Footer
+
+2. Service Categories
+- Electrician
+- Plumber
+- AC Technician
+- Carpenter
+- Painter
+- CCTV Installer
+- Home Cleaning
+- Tutor
+
+3. Provider Cards
+- Profile photo
+- Rating
+- Experience
+- Price range
+- Availability status
+- Contact button
+- View profile button
+
+4. Advanced Search
+- Search by keyword
+- Search by category
+- Search by location
+- Sort by rating
+- Sort by price
+
+5. Provider Profile Modal
+- Detailed information
+- Skills
+- Experience
+- Reviews
+- Portfolio gallery
+- Contact options
+
+6. Booking System
+- Booking form
+- Date selection
+- Time selection
+- Service notes
+- Booking confirmation
+
+7. Real-Time Feel
+- Live notifications
+- Dynamic updates
+- Online/offline indicators
+- Auto-refresh UI simulation
+
+8. Dashboard
+- Total providers
+- Total bookings
+- Top categories
+- Analytics charts
+
+9. Reviews System
+- Add review
+- Star rating
+- Review list
+
+10. Favorites System
+- Save providers
+- Remove favorites
+
+11. Dark Mode
+- Light/Dark toggle
+- Persist settings in localStorage
+
+12. Mobile Experience
+- Mobile navigation
+- Responsive cards
+- Touch friendly UI
+
+DESIGN REQUIREMENTS:
+
+- Premium SaaS appearance
+- Modern 2026 design
+- Smooth animations
+- Gradient backgrounds
+- Professional typography
+- Excellent spacing
+- Accessible UI
+- Fast performance
+- No placeholder-looking design
+
+DATA REQUIREMENTS:
+
+- Generate at least 40 realistic service providers.
+- Generate realistic reviews.
+- Generate realistic locations.
+- Generate realistic pricing.
+- Generate realistic statistics.
+
+OUTPUT REQUIREMENTS:
+
+- Return ONLY ONE COMPLETE index.html FILE.
+- Do not split code.
+- Do not explain anything.
+- Do not provide instructions.
+- Output only the final complete code.
+- The result must be immediately usable after saving as index.html and opening in a browser.
+UPGRADE THE EXISTING SERVICEHUB / LOCAL SERVICES MARKETPLACE PROJECT TO A FULL PRODUCTION-READY STARTUP PLATFORM.
+
+CRITICAL INSTRUCTIONS:
+
+* DO NOT rebuild the existing UI.
+* DO NOT recreate pages that already exist.
+* DO NOT regenerate the landing page.
+* DO NOT overwrite existing sections.
+* DO NOT remove any current functionality.
+* KEEP all current categories, provider cards, search system, dashboard, testimonials, reviews, favorites, booking forms, and landing page.
+* ONLY upgrade and extend the existing project.
+* Integrate all new features seamlessly into the current codebase.
+* Refactor where necessary but preserve existing functionality.
+* Follow enterprise-level architecture and coding standards.
+* Build a real-world production-ready application.
+
+DESIGN REQUIREMENTS:
+
+* Premium SaaS-quality UI.
+* Modern 2026 startup appearance.
+* Professional light theme by default.
+* Clean white backgrounds.
+* Premium gradients.
+* Soft shadows.
+* Rounded cards.
+* Excellent spacing.
+* Modern typography.
+* High accessibility.
+* Smooth animations.
+* Mobile-first responsive design.
+* Tablet responsive.
+* Desktop responsive.
+* Professional loading states.
+* Skeleton loaders.
+* Empty states.
+* Error states.
+* Real business website appearance.
+* No dark mode by default.
+
+TECH STACK:
+
+Frontend:
+
+* Next.js 15
+* TypeScript
+* Tailwind CSS
+* ShadCN UI
+
+Backend:
+
+* Next.js API Routes
+* Node.js
+
+Database:
+
+* PostgreSQL
+* Supabase
+
+ORM:
+
+* Prisma
+
+Authentication:
+
+* Auth.js / NextAuth
+
+Real-Time:
+
+* Socket.io
+
+Storage:
+
+* Cloudinary
+
+Validation:
+
+* Zod
+
+State Management:
+
+* Zustand
+
+Emails:
+
+* Resend or equivalent email provider
+
+Maps:
+
+* Google Maps API
+
+DATABASE SCHEMA:
+
+Users
+
+* id
+* name
+* email
+* phone
+* password_hash
+* role
+* avatar
+* email_verified
+* created_at
+* updated_at
+
+Providers
+
+* id
+* user_id
+* category
+* experience
+* city
+* area
+* description
+* pricing
+* availability
+* verification_status
+* featured_status
+
+Bookings
+
+* id
+* customer_id
+* provider_id
+* service
+* date
+* time
+* notes
+* status
+* created_at
+
+Messages
+
+* id
+* sender_id
+* receiver_id
+* content
+* timestamp
+
+Reviews
+
+* id
+* customer_id
+* provider_id
+* rating
+* comment
+* created_at
+
+Favorites
+
+* id
+* user_id
+* provider_id
+
+Notifications
+
+* id
+* user_id
+* title
+* body
+* is_read
+
+Subscriptions
+
+* id
+* provider_id
+* plan
+* start_date
+* expiry_date
+* payment_status
+
+Payments
+
+* id
+* booking_id
+* amount
+* method
+* status
+* transaction_id
+
+AuditLogs
+
+* id
+* user_id
+* action
+* timestamp
+
+REAL AUTHENTICATION:
+
+Implement:
+
+* User Registration
+* User Login
+* Provider Registration
+* Provider Login
+* Admin Login
+* Secure Password Hashing
+* Session Management
+* JWT Authentication
+* Refresh Tokens
+* Protected Routes
+* Role-Based Access Control
+* Email Verification
+* Forgot Password
+* Reset Password
+* Account Security
+
+ROLES:
+
+* Customer
+* Provider
+* Admin
+
+REAL BOOKING SYSTEM:
+
+Implement:
+
+* Create Booking
+* Accept Booking
+* Reject Booking
+* Cancel Booking
+* Booking History
+* Booking Status Tracking
+* Provider Booking Dashboard
+* Customer Booking Dashboard
+* Booking Notifications
+
+REAL-TIME CHAT:
+
+Implement using Socket.io:
+
+* Real-time Messaging
+* Chat List
+* Online Users
+* Typing Indicator
+* Message Timestamps
+* Unread Counters
+* Seen Status
+* Conversation History
+
+REAL-TIME NOTIFICATIONS:
+
+Implement:
+
+* New Booking Alerts
+* New Message Alerts
+* Review Notifications
+* Provider Notifications
+* System Notifications
+* Notification Dropdown
+* Notification Center
+
+PROVIDER FEATURES:
+
+Implement:
+
+* Provider Dashboard
+* Earnings Overview
+* Booking Management
+* Availability Toggle
+* Portfolio Gallery Upload
+* Profile Editing
+* Featured Provider Status
+* Subscription Management
+
+CUSTOMER FEATURES:
+
+Implement:
+
+* Saved Providers
+* Booking History
+* Chat with Providers
+* Review Submission
+* Profile Management
+* Favorite Providers
+
+ADMIN PANEL:
+
+Implement:
+
+* User Management
+* Provider Verification
+* Booking Monitoring
+* Review Moderation
+* Subscription Management
+* Payment Monitoring
+* Analytics Dashboard
+* Audit Logs
+
+PROVIDER VERIFICATION SYSTEM:
+
+Implement:
+
+* Document Upload
+* Verification Review
+* Verification Status
+* Verified Badge
+
+PAYMENT SYSTEM:
+
+Implement:
+
+* Stripe Integration
+* Easypaisa Integration
+* JazzCash Integration
+* Booking Payments
+* Subscription Payments
+* Transaction Tracking
+* Payment History
+
+SUBSCRIPTION SYSTEM:
+
+Implement:
+
+* Free Plan
+* Premium Plan
+* Featured Listing Plan
+* Monthly Billing
+* Provider Upgrades
+
+GOOGLE MAPS INTEGRATION:
+
+Implement:
+
+* Provider Location Display
+* Search by Area
+* Map View
+* Nearby Providers
+* Geolocation Support
+
+WHATSAPP INTEGRATION:
+
+Implement:
+
+* Contact Provider via WhatsApp
+* One-click WhatsApp Chat
+* Mobile Optimized
+
+EMAIL SYSTEM:
+
+Implement:
+
+* Registration Emails
+* Verification Emails
+* Booking Emails
+* Payment Emails
+* Notification Emails
+* Password Reset Emails
+
+SEO OPTIMIZATION:
+
+Implement:
+
+* Dynamic Meta Tags
+* Open Graph Tags
+* Twitter Cards
+* Structured Data
+* Sitemap
+* Robots.txt
+* SEO-Friendly URLs
+
+SECURITY:
+
+Implement:
+
+* JWT Security
+* Password Hashing
+* Input Validation
+* Rate Limiting
+* CSRF Protection
+* XSS Protection
+* Secure API Routes
+* Secure File Uploads
+
+PERFORMANCE:
+
+Implement:
+
+* Image Optimization
+* Lazy Loading
+* Caching
+* Server-Side Rendering
+* Code Splitting
+* Performance Optimization
+* Lighthouse Optimization
+
+PWA SUPPORT:
+
+Implement:
+
+* Installable App
+* Offline Support
+* Push Notifications
+* Mobile App Experience
+
+FILE STORAGE:
+
+Cloudinary:
+
+* Profile Images
+* Provider Portfolio Images
+* Service Images
+* Verification Documents
+
+ANALYTICS:
+
+Implement:
+
+* Revenue Analytics
+* Booking Analytics
+* User Analytics
+* Provider Analytics
+* Admin Dashboard Charts
+
+SEED DATA:
+
+Generate realistic data:
+
+* 50 Providers
+* 200 Reviews
+* Multiple Customers
+* Multiple Bookings
+* Multiple Chats
+* Multiple Notifications
+
+OUTPUT REQUIREMENTS:
+
+* Do not regenerate existing UI.
+* Do not rebuild current pages.
+* Only add and integrate the new systems.
+* Create all required backend files.
+* Create database schema.
+* Create API routes.
+* Create authentication system.
+* Create real-time chat system.
+* Create booking system.
+* Create payment system.
+* Create admin panel.
+* Create provider dashboard.
+* Create customer dashboard.
+* Generate production-ready code.
+* Follow scalable folder structure.
+* Return only the files and code necessary for the upgrade.

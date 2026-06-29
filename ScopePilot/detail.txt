@@ -1,0 +1,39 @@
+ Yeh ek "Lead Cost Estimator & Proposal Generator" tool hai jiska naam ScopePilot hai.
+
+  Aasan shabdon me kahein toh, agar aapki koi software ya web development agency hai, toh yeh tool aapko 2 bade kaam karne me madad karta hai:
+
+  1. Client ke project ki cost (keemat) aur time calculate karna.
+  2. Us project ka ek professional Proposal (Contract) PDF banana taaki client use sign kar sake.
+  ──────
+  ### Yeh Kaam Kaise Karta Hai? (Step-by-Step)
+
+  #### 1. Scope & Pricing Calculator (Price nikalna)
+
+  • Step 1: Aap select karte hain ki project kya hai (jaise Web Development ya AI Chatbot) aur uska package (jaise Landing Page ya E-commerce site).
+  • Step 2: Kuch extra features add karne hain toh options hote hain (jaise UI/UX Design ya SEO).
+  • Step 3 (Timeline): Aap batate hain ki kaam standard speed me chahiye ya Urgent/Rush (Rush pe 25% extra price lagta hai).
+  • Result: Har step pe screen ke side me Real-time Price Ledger chalta hai, jo turant total price aur kitne hours lagenge, yeh calculate karke batata hai.
+
+  #### 2. Lead Qualification (Client serious hai ya nahi check karna)
+
+  • Step 4 me client ka details (Name, Business Email, Company, Project Description) liya jata hai.
+  • Tool client ki details ko check karke 100 me se ek Score deta hai. Agar client corporate email aur achhi details daalega toh high score (jaise 92/100) milega, jisse aapko pata chal jayega ki yeh lead kitni
+  serious hai.
+  • Agar ek hi email se doosra proposal banane ki koshish ki jaye, toh yeh warning bhi deta hai.
+
+  #### 3. Luxury Success Screen & Signed Proposal
+
+  • Form submit karne ke baad ek premium loading screen aati hai aur uske baad Proposal Page open hota hai.
+  • Yeh ek professional contract ki tarah dikhta hai jise client Accept & Sign kar sakta hai.
+
+  #### 4. PDF Download & Print
+
+  • Aap ek click me is proposal ko PDF format me download kar sakte hain ya Print kar sakte hain. PDF me project ki saari details (ID, Client name, pricing breakdown) aati hain.
+
+  #### 5. Database (Past Estimates Registry)
+
+  • Har proposal aapke browser ke  LocalStorage  me save ho jata hai (bina kisi server ke).
+  • Aap "Past Estimates" tab me jaakar puraane saare proposals dekh sakte hain, unhe filter ya sort kar sakte hain, copy kar sakte hain, ya delete kar sakte hain.
+  ──────
+  Summary: Yeh ek complete business dashboard tool hai jo kisi client ke project ko scope karne, uski pricing nikalne, contract sign karwane, aur PDF download karne ka sara kaam akele ek hi screen par kar deta
+  hai.
