@@ -120,6 +120,12 @@ export default function CryptoPage() {
       let multiplier = 1;
       if (calcCurrency === 'eur') multiplier = 0.92;
       if (calcCurrency === 'gbp') multiplier = 0.79;
+      if (calcCurrency === 'cad') multiplier = 1.36;
+      if (calcCurrency === 'aud') multiplier = 1.50;
+      if (calcCurrency === 'jpy') multiplier = 161.0;
+      if (calcCurrency === 'inr') multiplier = 83.5;
+      if (calcCurrency === 'aed') multiplier = 3.67;
+      if (calcCurrency === 'pkr') multiplier = 280.0;
       setCalcFiatValue((price * qty * multiplier).toFixed(2));
     }
   }, [calcCoinQty, activeCalcCoin, calcCurrency]);
@@ -132,6 +138,12 @@ export default function CryptoPage() {
       let multiplier = 1;
       if (calcCurrency === 'eur') multiplier = 0.92;
       if (calcCurrency === 'gbp') multiplier = 0.79;
+      if (calcCurrency === 'cad') multiplier = 1.36;
+      if (calcCurrency === 'aud') multiplier = 1.50;
+      if (calcCurrency === 'jpy') multiplier = 161.0;
+      if (calcCurrency === 'inr') multiplier = 83.5;
+      if (calcCurrency === 'aed') multiplier = 3.67;
+      if (calcCurrency === 'pkr') multiplier = 280.0;
       const resultCoin = price > 0 ? (fiatVal / (price * multiplier)) : 0;
       setCalcCoinQty(resultCoin.toFixed(6));
     }
@@ -266,11 +278,17 @@ export default function CryptoPage() {
                     <select
                       value={calcCurrency}
                       onChange={(e) => setCalcCurrency(e.target.value)}
-                      className="p-2 text-xs border border-slate-205 dark:border-slate-750 rounded-xl outline-none cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold"
+                      className="p-2 text-xs border border-slate-200 dark:border-slate-750 rounded-xl outline-none cursor-pointer bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold"
                     >
-                      <option value="usd">USD</option>
-                      <option value="eur">EUR</option>
-                      <option value="gbp">GBP</option>
+                      <option value="usd">USD ($)</option>
+                      <option value="eur">EUR (€)</option>
+                      <option value="gbp">GBP (£)</option>
+                      <option value="cad">CAD (C$)</option>
+                      <option value="aud">AUD (A$)</option>
+                      <option value="jpy">JPY (¥)</option>
+                      <option value="inr">INR (₹)</option>
+                      <option value="aed">AED (Dirham)</option>
+                      <option value="pkr">PKR (Rs.)</option>
                     </select>
                   </div>
                 </div>

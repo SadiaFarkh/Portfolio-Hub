@@ -20,7 +20,7 @@ import {
   Trash2
 } from 'lucide-react';
 
-import { INITIAL_PROVIDERS, MARKET_CATEGORIES, MARKET_LOCATIONS } from '../data/marketplaceData';
+import { INITIAL_PROVIDERS, MARKET_CATEGORIES, MARKET_LOCATIONS, CURRENCY_MAPPINGS } from '../data/marketplaceData';
 import SEO from '../components/SEO';
 import PageTransition from '../components/PageTransition';
 import Button from '../components/Button';
@@ -47,6 +47,19 @@ export default function MarketplacePage() {
   const [selectedLocation, setSelectedLocation] = useState('all');
   const [sortBy, setSortBy] = useState('rating');
   const [isLoading, setIsLoading] = useState(false);
+  const [billingLocation, setBillingLocation] = useState(() => {
+    return localStorage.getItem('ph_market_billing_location') || 'Lahore';
+  });
+
+  // Dynamic Geolocation Database States
+  const [locations, setLocations] = useState(() => {
+    return JSON.parse(localStorage.getItem('ph_market_locations')) || MARKET_LOCATIONS;
+  });
+  const [currencyMappings, setCurrencyMappings] = useState(() => {
+    return JSON.parse(localStorage.getItem('ph_market_currency_mappings')) || CURRENCY_MAPPINGS;
+  });
+  const [isDetecting, setIsDetecting] = useState(false);
+  const [detectError, setDetectError] = useState('');
 
   // Dialog States
   const [selectedProvider, setSelectedProvider] = useState(null);
@@ -75,6 +88,168 @@ export default function MarketplacePage() {
   useEffect(() => {
     localStorage.setItem('ph_market_favorites', JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    localStorage.setItem('ph_market_billing_location', billingLocation);
+  }, [billingLocation]);
+
+  useEffect(() => {
+    localStorage.setItem('ph_market_locations', JSON.stringify(locations));
+  }, [locations]);
+
+  useEffect(() => {
+    localStorage.setItem('ph_market_currency_mappings', JSON.stringify(currencyMappings));
+  }, [currencyMappings]);
+
+  // Sync selectedLocation filter to billingLocation currency automatically
+  useEffect(() => {
+    if (selectedLocation !== 'all' && currencyMappings[selectedLocation]) {
+      setBillingLocation(selectedLocation);
+    }
+  }, [selectedLocation, currencyMappings]);
+
+  // Currency Converter calculations
+  const activeCurrency = useMemo(() => {
+    return currencyMappings[billingLocation] || { code: 'PKR', symbol: 'Rs.', rate: 280 };
+  }, [billingLocation, currencyMappings]);
+
+  const formatPrice = (usdValue) => {
+    const converted = usdValue * activeCurrency.rate;
+    if (activeCurrency.code === 'PKR') {
+      return `Rs. ${Math.round(converted).toLocaleString()}`;
+    }
+    if (activeCurrency.code === 'AED') {
+      return `AED ${Math.round(converted).toLocaleString()}`;
+    }
+    return `${activeCurrency.symbol}${converted.toFixed(activeCurrency.code === 'USD' || activeCurrency.code === 'GBP' ? 0 : 2)}`;
+  };
+
+  // Geolocation & IP detection logic
+  const getCurrencyFromCountry = (country) => {
+    const c = country.toLowerCase();
+    if (c.includes('pakistan')) return { code: 'PKR', symbol: 'Rs.', rate: 280 };
+    if (c.includes('united states') || c.includes('usa')) return { code: 'USD', symbol: '$', rate: 1 };
+    if (c.includes('united kingdom') || c.includes('uk') || c.includes('great britain') || c.includes('england')) return { code: 'GBP', symbol: '£', rate: 0.78 };
+    if (c.includes('united arab emirates') || c.includes('uae') || c.includes('dubai')) return { code: 'AED', symbol: 'AED ', rate: 3.67 };
+    if (c.includes('saudi arabia')) return { code: 'SAR', symbol: 'SR ', rate: 3.75 };
+    if (c.includes('canada')) return { code: 'CAD', symbol: 'CA$', rate: 1.36 };
+    if (c.includes('australia')) return { code: 'AUD', symbol: 'A$', rate: 1.50 };
+    if (c.includes('germany') || c.includes('france') || c.includes('italy') || c.includes('spain') || c.includes('netherlands') || c.includes('europe') || c.includes('ireland') || c.includes('belgium')) {
+      return { code: 'EUR', symbol: '€', rate: 0.92 };
+    }
+    if (c.includes('india')) return { code: 'INR', symbol: '₹', rate: 83.5 };
+    return { code: 'USD', symbol: '$', rate: 1 };
+  };
+
+  const getSymbolFromCode = (code) => {
+    const symbols = {
+      USD: '$',
+      GBP: '£',
+      EUR: '€',
+      PKR: 'Rs.',
+      INR: '₹',
+      AED: 'AED ',
+      SAR: 'SR ',
+      CAD: 'CA$',
+      AUD: 'A$'
+    };
+    return symbols[code] || '$';
+  };
+
+  const fallbackToIPLookup = async () => {
+    try {
+      const ipRes = await fetch('https://ipapi.co/json/');
+      const ipData = await ipRes.json();
+      if (ipData && ipData.city) {
+        const city = ipData.city;
+        const country = ipData.country_name || 'United States';
+        const currency = ipData.currency || 'USD';
+        const currencyInfo = getCurrencyFromCountry(country);
+        
+        // Add to mappings
+        setCurrencyMappings(prev => ({
+          ...prev,
+          [city]: {
+            code: currency,
+            symbol: getSymbolFromCode(currency),
+            rate: currencyInfo.rate
+          }
+        }));
+        
+        // Add to locations list
+        setLocations(prev => {
+          if (!prev.includes(city)) {
+            return [...prev, city];
+          }
+          return prev;
+        });
+
+        setBillingLocation(city);
+        setSelectedLocation(city);
+      } else {
+        setDetectError('Could not resolve your location details.');
+      }
+    } catch (err) {
+      console.error('IP location detection failed', err);
+      setDetectError('Location service unavailable.');
+    } finally {
+      setIsDetecting(false);
+    }
+  };
+
+  const handleDetectLocation = () => {
+    setIsDetecting(true);
+    setDetectError('');
+    
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10`);
+            const data = await res.json();
+            if (data && data.address) {
+              const city = data.address.city || data.address.town || data.address.village || data.address.state || 'Lahore';
+              const country = data.address.country || 'Pakistan';
+              const currencyInfo = getCurrencyFromCountry(country);
+
+              setCurrencyMappings(prev => ({
+                ...prev,
+                [city]: {
+                  code: currencyInfo.code,
+                  symbol: currencyInfo.symbol,
+                  rate: currencyInfo.rate
+                }
+              }));
+
+              setLocations(prev => {
+                if (!prev.includes(city)) {
+                  return [...prev, city];
+                }
+                return prev;
+              });
+
+              setBillingLocation(city);
+              setSelectedLocation(city);
+              setIsDetecting(false);
+            } else {
+              await fallbackToIPLookup();
+            }
+          } catch (err) {
+            console.error('Reverse geocoding failed', err);
+            await fallbackToIPLookup();
+          }
+        },
+        async (error) => {
+          console.warn('Geolocation permission denied or failed, attempting IP fallback', error);
+          await fallbackToIPLookup();
+        },
+        { timeout: 8000 }
+      );
+    } else {
+      fallbackToIPLookup();
+    }
+  };
 
   // Loading animation triggers on filter changes
   useEffect(() => {
@@ -238,6 +413,60 @@ export default function MarketplacePage() {
           </p>
         </div>
 
+        {/* Billing Location Selector */}
+        <div className="flex flex-col md:flex-row items-center gap-4 bg-slate-50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/80 p-4 rounded-3xl w-full max-w-7xl mx-auto justify-between select-none">
+          <div className="flex items-center gap-3 flex-1">
+            <div className="p-3 bg-indigo-50 dark:bg-slate-950 text-indigo-650 dark:text-indigo-400 rounded-2xl ring-4 ring-indigo-50/50 dark:ring-indigo-950/20">
+              <MapPin size={20} />
+            </div>
+            <div className="text-left space-y-0.5">
+              <span className="text-[10px] font-black text-indigo-605 dark:text-indigo-400 block uppercase tracking-wider">Billing Region & Currency</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 block">Pricing and service quotes adapt automatically to your selected city.</span>
+              {detectError && <span className="text-[10px] font-bold text-rose-500 block">{detectError}</span>}
+            </div>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto">
+            {/* Detect Location Button */}
+            <button
+              onClick={handleDetectLocation}
+              disabled={isDetecting}
+              className={`w-full sm:w-auto px-4 py-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm border ${
+                isDetecting
+                  ? 'bg-slate-105 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 cursor-not-allowed'
+                  : 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600'
+              }`}
+            >
+              {isDetecting ? (
+                <>
+                  <span className="w-3 h-3 border-2 border-slate-400 border-t-transparent rounded-full animate-spin"></span>
+                  Detecting Location...
+                </>
+              ) : (
+                <>
+                  <MapPin size={13} />
+                  Detect My Location
+                </>
+              )}
+            </button>
+
+            <select
+              value={billingLocation}
+              onChange={(e) => setBillingLocation(e.target.value)}
+              className="w-full sm:w-auto p-3 text-xs border border-slate-200 dark:border-slate-805 rounded-xl outline-none cursor-pointer bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-bold sm:min-w-[180px]"
+            >
+              {locations.map((city) => {
+                const mapping = currencyMappings[city] || { code: 'PKR', symbol: 'Rs.' };
+                return (
+                  <option key={city} value={city}>
+                    {city} ({mapping.code} - {mapping.symbol.trim()})
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+        </div>
+
         {/* Analytics Dashboard Widgets */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-7xl mx-auto">
           <Card padding="sm" className="flex items-center gap-4 glow-primary border border-slate-205 dark:border-slate-800/80">
@@ -256,7 +485,7 @@ export default function MarketplacePage() {
             </div>
             <div className="text-left">
               <span className="text-[10px] font-bold text-slate-455 block uppercase tracking-wider">Allocated Budget</span>
-              <span className="text-lg font-black text-slate-805 dark:text-slate-100">${stats.totalSpent} spent</span>
+              <span className="text-lg font-black text-slate-805 dark:text-slate-100">{formatPrice(stats.totalSpent)} spent</span>
             </div>
           </Card>
 
@@ -323,7 +552,7 @@ export default function MarketplacePage() {
               className="w-full sm:w-auto p-2.5 text-xs border border-slate-202 dark:border-slate-750 rounded-xl outline-none cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-355 font-bold"
             >
               <option value="all">All Cities</option>
-              {MARKET_LOCATIONS.map(city => (
+              {locations.map(city => (
                 <option key={city} value={city}>{city}</option>
               ))}
             </select>
@@ -358,7 +587,7 @@ export default function MarketplacePage() {
                   <div className="space-y-1">
                     <span className="font-bold text-slate-905 dark:text-white block">{booking.providerName}</span>
                     <span className="text-[10px] text-slate-400 block">{booking.category} • {booking.date} at {booking.time}</span>
-                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block">${booking.cost} Est. Cost</span>
+                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block">{formatPrice(booking.cost)} Est. Cost</span>
                   </div>
                   <button 
                     onClick={() => handleDeleteBooking(booking.id)}
@@ -389,14 +618,14 @@ export default function MarketplacePage() {
                   key={provider.id}
                   padding="none"
                   hover={false}
-                  className="flex flex-col justify-between overflow-hidden relative border border-slate-200/40 dark:border-slate-800/40 h-[360px]"
+                  className="flex flex-col justify-between overflow-hidden relative border border-slate-200/40 dark:border-slate-800/40 h-[380px]"
                 >
                   {/* Card header meta */}
                   <div className="p-5 space-y-4 flex-grow flex flex-col justify-between">
                     
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1 text-[10px] text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-slate-900 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                        <div className="flex items-center gap-1.5 text-[10px] text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-slate-900 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                           {getCategoryIcon(provider.category)}
                           <span>{provider.category}</span>
                         </div>
@@ -411,14 +640,22 @@ export default function MarketplacePage() {
                         </button>
                       </div>
 
-                      <div className="text-left space-y-1">
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white leading-tight">
-                          {provider.name}
-                        </h3>
-                        <div className="flex items-center gap-2 text-[10px] text-slate-455 font-bold">
-                          <span className="flex items-center gap-0.5"><MapPin size={10} /> {provider.area}, {provider.city}</span>
-                          <span className="text-slate-300">•</span>
-                          <span>{provider.experience}y Exp</span>
+                      {/* Real Avatar + Name row */}
+                      <div className="flex items-center gap-3 text-left">
+                        <img 
+                          src={provider.avatar} 
+                          alt={provider.name} 
+                          className="w-11 h-11 rounded-full object-cover ring-2 ring-indigo-50 dark:ring-slate-900/60"
+                        />
+                        <div className="space-y-0.5">
+                          <h3 className="text-xs font-black text-slate-900 dark:text-white leading-tight">
+                            {provider.name}
+                          </h3>
+                          <div className="flex items-center gap-2 text-[9px] text-slate-455 font-bold">
+                            <span className="flex items-center gap-0.5"><MapPin size={10} /> {provider.area}, {provider.city}</span>
+                            <span className="text-slate-300">•</span>
+                            <span>{provider.experience}y Exp</span>
+                          </div>
                         </div>
                       </div>
 
@@ -439,7 +676,7 @@ export default function MarketplacePage() {
                     {/* Rate and rating reviews */}
                     <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/30 pt-3">
                       <span className="text-xs font-black text-slate-900 dark:text-slate-100">
-                        ${provider.hourlyRate}/hr
+                        {formatPrice(provider.hourlyRate)}/hr
                       </span>
                       <div className="flex items-center gap-1 text-[10px] font-bold text-amber-500">
                         <Star size={11} className="fill-amber-500" />
@@ -450,18 +687,26 @@ export default function MarketplacePage() {
                   </div>
 
                   {/* Footers buttons */}
-                  <div className="grid grid-cols-2 border-t border-slate-100 dark:border-slate-800/40 divide-x divide-slate-100 dark:divide-slate-800/40 select-none">
+                  <div className="grid grid-cols-3 border-t border-slate-100 dark:border-slate-800/40 divide-x divide-slate-100 dark:divide-slate-800/40 select-none">
                     <button
                       onClick={() => setSelectedProvider(provider)}
-                      className="py-3 text-[10px] font-bold text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors cursor-pointer text-center"
+                      className="py-2.5 text-[9px] sm:text-[10px] font-bold text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors cursor-pointer text-center"
                     >
-                      View Details
+                      Details
                     </button>
+                    <a
+                      href={`https://wa.me/${provider.whatsapp}?text=Hello%20${encodeURIComponent(provider.name)},%20I%20saw%20your%20profile%20on%20ServiceHub%20and%20wanted%20to%20inquire%20about%20booking%2520your%2520services.`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2.5 text-[9px] sm:text-[10px] font-bold text-emerald-650 dark:text-emerald-450 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 transition-colors cursor-pointer text-center flex items-center justify-center gap-1"
+                    >
+                      WhatsApp
+                    </a>
                     <button
                       onClick={() => { setBookingProvider(provider); setIsBookingSuccess(false); }}
-                      className="py-3 text-[10px] font-bold text-indigo-650 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors cursor-pointer text-center flex items-center justify-center gap-1"
+                      className="py-2.5 text-[9px] sm:text-[10px] font-bold text-indigo-650 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors cursor-pointer text-center flex items-center justify-center gap-1"
                     >
-                      Book Service
+                      Book Now
                     </button>
                   </div>
                 </Card>
@@ -495,6 +740,27 @@ export default function MarketplacePage() {
               
               {/* Profile Specification */}
               <div className="space-y-6">
+                
+                {/* Profile Header Card */}
+                <div className="flex items-center gap-4 border-b border-slate-150 dark:border-slate-800 pb-4">
+                  <img
+                    src={selectedProvider.avatar}
+                    alt={selectedProvider.name}
+                    className="w-16 h-16 rounded-full object-cover ring-4 ring-indigo-50 dark:ring-slate-900"
+                  />
+                  <div className="space-y-1">
+                    <span className="text-sm font-black text-slate-900 dark:text-white block">{selectedProvider.name}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[10px] font-bold text-indigo-650 dark:text-indigo-400 bg-indigo-50/50 dark:bg-slate-900/60 px-2 py-0.5 rounded uppercase tracking-wider block">
+                        {selectedProvider.category}
+                      </span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold flex items-center gap-0.5">
+                        <MapPin size={10} /> {selectedProvider.area}, {selectedProvider.city}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="p-2 bg-indigo-50 dark:bg-slate-850 rounded-xl text-indigo-600 dark:text-indigo-400 w-fit">
@@ -510,19 +776,46 @@ export default function MarketplacePage() {
                   </p>
                 </div>
 
-                {/* Rating & Rate details */}
-                <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs font-bold">
-                  <div>
-                    <span className="text-[9px] font-bold text-slate-400 block uppercase">Standard Charge</span>
-                    <span className="text-base font-black text-slate-905 dark:text-white">${selectedProvider.hourlyRate}/hr</span>
+                {/* Rating & Rate details & WhatsApp button */}
+                <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3">
+                  <div className="flex justify-between items-center text-xs font-bold">
+                    <div>
+                      <span className="text-[9px] font-bold text-slate-400 block uppercase">Standard Charge</span>
+                      <span className="text-base font-black text-slate-905 dark:text-white">{formatPrice(selectedProvider.hourlyRate)}/hr</span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] font-bold text-slate-400 block uppercase">Verification Status</span>
+                      <span className="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 px-2 py-0.5 rounded flex items-center gap-1 mt-0.5">
+                        <ShieldCheck size={11} /> Verified Partner
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[9px] font-bold text-slate-400 block uppercase">Verification Status</span>
-                    <span className="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20 px-2 py-0.5 rounded flex items-center gap-1 mt-0.5">
-                      <ShieldCheck size={11} /> Verified Partner
-                    </span>
-                  </div>
+                  <a
+                    href={`https://wa.me/${selectedProvider.whatsapp}?text=Hello%20${encodeURIComponent(selectedProvider.name)},%20I%20am%20interested%20in%20hiring%20you%20for%20a%20project%20via%20ServiceHub.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 bg-emerald-650 hover:bg-emerald-700 text-white rounded-xl flex items-center justify-center gap-1.5 transition-all text-xs font-black shadow-sm cursor-pointer"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.498 1.45 5.437 1.451 5.58 0 10.121-4.544 10.125-10.13.002-2.707-1.05-5.25-2.96-7.163C17.34 1.4 14.793.35 12.083.35 6.502.35 1.96 4.89 1.957 10.472c-.001 1.84.48 3.636 1.392 5.228L2.24 20.91l5.24-1.376z"/>
+                    </svg>
+                    Contact via WhatsApp
+                  </a>
                 </div>
+
+                {/* Work Portfolio Gallery */}
+                {selectedProvider.portfolio && selectedProvider.portfolio.length > 0 && (
+                  <div className="space-y-2 border-t border-slate-100 dark:border-slate-850 pt-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Work Portfolio Gallery</span>
+                    <div className="grid grid-cols-3 gap-2">
+                      {selectedProvider.portfolio.map((imgUrl, i) => (
+                        <a href={imgUrl} target="_blank" rel="noreferrer" key={i} className="block overflow-hidden rounded-xl border border-slate-200/50 dark:border-slate-800/80 hover:opacity-90 transition-all aspect-video">
+                          <img src={imgUrl} alt="Work sample" className="w-full h-full object-cover" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Add Review Form */}
                 <form onSubmit={handleAddReview} className="space-y-3 border-t border-slate-100 dark:border-slate-850 pt-4 select-none">
@@ -623,7 +916,7 @@ export default function MarketplacePage() {
               <form onSubmit={handleCreateBooking} className="space-y-4 text-left select-none">
                 <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-500 space-y-1">
                   <p className="text-slate-800 dark:text-slate-200 font-bold">{bookingProvider.name}</p>
-                  <p>{bookingProvider.category} • ${bookingProvider.hourlyRate}/hr</p>
+                  <p>{bookingProvider.category} • {formatPrice(bookingProvider.hourlyRate)}/hr</p>
                   <p className="text-[10px] text-indigo-650 dark:text-indigo-400 font-bold">* Flat 2-hour minimum slot applies</p>
                 </div>
 
@@ -663,7 +956,7 @@ export default function MarketplacePage() {
 
                 <div className="pt-2 flex justify-end">
                   <Button variant="primary" type="submit" icon={Check}>
-                    Confirm Reservation (${bookingProvider.hourlyRate * 2} Est.)
+                    Confirm Reservation ({formatPrice(bookingProvider.hourlyRate * 2)} Est.)
                   </Button>
                 </div>
               </form>

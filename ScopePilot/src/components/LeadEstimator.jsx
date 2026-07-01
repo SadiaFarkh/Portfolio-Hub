@@ -755,7 +755,7 @@ export default function LeadEstimator() {
                     <div className="flex justify-between items-center bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 print:hidden transition-all">
                       <button
                         onClick={() => setStep(4)}
-                        className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:underline cursor-pointer"
+                        className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100 hover:underline cursor-pointer"
                       >
                         <ArrowLeft size={14} />
                         Back to Contact Details

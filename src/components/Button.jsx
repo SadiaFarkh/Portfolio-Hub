@@ -13,7 +13,7 @@ export default function Button({
   const baseStyle = 'inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none';
   
   const variants = {
-    primary: 'bg-indigo-650 hover:bg-indigo-700 text-white shadow-md shadow-indigo-100 dark:shadow-none hover:shadow-lg active:scale-95 transform',
+    primary: 'bg-[#4f46e5] hover:bg-indigo-700 text-white shadow-md shadow-indigo-100 dark:shadow-none hover:shadow-lg active:scale-95 transform',
     secondary: 'border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-850 active:scale-95 transform',
     success: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-100 dark:shadow-none hover:shadow-lg active:scale-95 transform',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-100 dark:shadow-none hover:shadow-lg active:scale-95 transform',

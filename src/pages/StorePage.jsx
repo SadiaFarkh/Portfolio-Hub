@@ -12,16 +12,13 @@ import {
   X, 
   Check, 
   Lock, 
-  Trees, 
-  Flower2, 
-  Wind, 
-  Flame, 
-  Droplet,
   ChevronRight,
-  ArrowLeft
+  ArrowLeft,
+  MapPin
 } from 'lucide-react';
 
 import { STORE_PRODUCTS, STORE_COUPONS } from '../data/storeData';
+import { CURRENCY_MAPPINGS, MARKET_LOCATIONS } from '../data/marketplaceData';
 import SEO from '../components/SEO';
 import PageTransition from '../components/PageTransition';
 import Button from '../components/Button';
@@ -39,10 +36,18 @@ export default function StorePage() {
 
   // Cart, Wishlist, Compare States (LocalStorage backed)
   const [cart, setCart] = useState(() => {
-    return JSON.parse(localStorage.getItem('ph_store_cart')) || [];
+    try {
+      return JSON.parse(localStorage.getItem('ph_store_cart')) || [];
+    } catch {
+      return [];
+    }
   });
   const [wishlist, setWishlist] = useState(() => {
-    return JSON.parse(localStorage.getItem('ph_store_wishlist')) || [];
+    try {
+      return JSON.parse(localStorage.getItem('ph_store_wishlist')) || [];
+    } catch {
+      return [];
+    }
   });
   
   // Dialog/Drawer States
@@ -50,9 +55,185 @@ export default function StorePage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [couponCode, setCouponCode] = useState('');
   const [activeCoupon, setActiveCoupon] = useState(() => {
-    return JSON.parse(localStorage.getItem('ph_store_coupon')) || null;
+    try {
+      return JSON.parse(localStorage.getItem('ph_store_coupon')) || null;
+    } catch {
+      return null;
+    }
   });
   const [couponError, setCouponError] = useState('');
+
+  // Geolocation & IP detection states
+  const [locations, setLocations] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('ph_store_locations_list')) || MARKET_LOCATIONS;
+    } catch {
+      return MARKET_LOCATIONS;
+    }
+  });
+
+  const [currencyMappings, setCurrencyMappings] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('ph_store_currency_mappings')) || CURRENCY_MAPPINGS;
+    } catch {
+      return CURRENCY_MAPPINGS;
+    }
+  });
+
+  const [selectedLocation, setSelectedLocation] = useState(() => {
+    return localStorage.getItem('ph_store_location') || localStorage.getItem('ph_market_billing_location') || 'New York';
+  });
+
+  const [isDetecting, setIsDetecting] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('ph_store_location', selectedLocation);
+  }, [selectedLocation]);
+
+  useEffect(() => {
+    localStorage.setItem('ph_store_locations_list', JSON.stringify(locations));
+  }, [locations]);
+
+  useEffect(() => {
+    localStorage.setItem('ph_store_currency_mappings', JSON.stringify(currencyMappings));
+  }, [currencyMappings]);
+
+  const getCurrencyFromCountry = (country) => {
+    const c = country.toLowerCase();
+    if (c.includes('pakistan')) return { code: 'PKR', symbol: 'Rs.', rate: 280 };
+    if (c.includes('united states') || c.includes('usa')) return { code: 'USD', symbol: '$', rate: 1 };
+    if (c.includes('united kingdom') || c.includes('uk') || c.includes('great britain') || c.includes('england')) return { code: 'GBP', symbol: '£', rate: 0.78 };
+    if (c.includes('united arab emirates') || c.includes('uae') || c.includes('dubai')) return { code: 'AED', symbol: 'AED ', rate: 3.67 };
+    if (c.includes('saudi arabia')) return { code: 'SAR', symbol: 'SR ', rate: 3.75 };
+    if (c.includes('canada')) return { code: 'CAD', symbol: 'CA$', rate: 1.36 };
+    if (c.includes('australia')) return { code: 'AUD', symbol: 'A$', rate: 1.50 };
+    if (c.includes('germany') || c.includes('france') || c.includes('italy') || c.includes('spain') || c.includes('netherlands') || c.includes('europe') || c.includes('ireland') || c.includes('belgium')) {
+      return { code: 'EUR', symbol: '€', rate: 0.92 };
+    }
+    if (c.includes('india')) return { code: 'INR', symbol: '₹', rate: 83.5 };
+    return { code: 'USD', symbol: '$', rate: 1 };
+  };
+
+  const getSymbolFromCode = (code) => {
+    const symbols = {
+      USD: '$',
+      GBP: '£',
+      EUR: '€',
+      PKR: 'Rs.',
+      INR: '₹',
+      AED: 'AED ',
+      SAR: 'SR ',
+      CAD: 'CA$',
+      AUD: 'A$'
+    };
+    return symbols[code] || '$';
+  };
+
+  const fallbackToIPLookup = async () => {
+    try {
+      const ipRes = await fetch('https://ipapi.co/json/');
+      const ipData = await ipRes.json();
+      if (ipData && ipData.city) {
+        const city = ipData.city;
+        const country = ipData.country_name || 'United States';
+        const currency = ipData.currency || 'USD';
+        const currencyInfo = getCurrencyFromCountry(country);
+        
+        setCurrencyMappings(prev => ({
+          ...prev,
+          [city]: {
+            code: currency,
+            symbol: getSymbolFromCode(currency),
+            rate: currencyInfo.rate
+          }
+        }));
+        
+        setLocations(prev => {
+          if (!prev.includes(city)) {
+            return [...prev, city];
+          }
+          return prev;
+        });
+
+        setSelectedLocation(city);
+      }
+    } catch (err) {
+      console.error('IP location detection failed', err);
+      setSelectedLocation('New York');
+    } finally {
+      setIsDetecting(false);
+    }
+  };
+
+  const handleDetectLocation = () => {
+    setIsDetecting(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10`);
+            const data = await res.json();
+            if (data && data.address) {
+              const city = data.address.city || data.address.town || data.address.village || data.address.state || 'Lahore';
+              const country = data.address.country || 'Pakistan';
+              const currencyInfo = getCurrencyFromCountry(country);
+
+              setCurrencyMappings(prev => ({
+                ...prev,
+                [city]: {
+                  code: currencyInfo.code,
+                  symbol: currencyInfo.symbol,
+                  rate: currencyInfo.rate
+                }
+              }));
+
+              setLocations(prev => {
+                if (!prev.includes(city)) {
+                  return [...prev, city];
+                }
+                return prev;
+              });
+
+              setSelectedLocation(city);
+              setIsDetecting(false);
+            } else {
+              await fallbackToIPLookup();
+            }
+          } catch (err) {
+            console.error('Reverse geocoding failed', err);
+            await fallbackToIPLookup();
+          }
+        },
+        async (error) => {
+          console.warn('Geolocation permission denied or failed, attempting IP fallback', error);
+          await fallbackToIPLookup();
+        },
+        { timeout: 8000 }
+      );
+    } else {
+      fallbackToIPLookup();
+    }
+  };
+
+  useEffect(() => {
+    const savedLocation = localStorage.getItem('ph_store_location');
+    if (!savedLocation) {
+      handleDetectLocation();
+    }
+  }, []);
+
+  const activeCurrency = useMemo(() => {
+    return currencyMappings[selectedLocation] || { code: 'USD', symbol: '$', rate: 1 };
+  }, [selectedLocation, currencyMappings]);
+
+  const formatPrice = (priceInUSD) => {
+    const converted = priceInUSD * activeCurrency.rate;
+    return `${activeCurrency.symbol}${converted.toLocaleString(undefined, {
+      minimumFractionDigits: activeCurrency.code === 'PKR' ? 0 : 2,
+      maximumFractionDigits: activeCurrency.code === 'PKR' ? 0 : 2
+    })}`;
+  };
 
   // Checkout States
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -122,6 +303,7 @@ export default function StorePage() {
     } else {
       setCart([...cart, { ...product, quantity: 1 }]);
     }
+    setIsCartOpen(true);
   };
 
   // Remove / quantity edits
@@ -192,29 +374,18 @@ export default function StorePage() {
 
   // Stylized Premium Gradient Visual cover generator
   const getProductCover = (id, category) => {
-    const gradients = {
-      Woody: 'from-amber-950/70 via-stone-900 to-slate-900',
-      Citrus: 'from-yellow-600/40 via-emerald-950/30 to-slate-900',
-      Floral: 'from-rose-950/60 via-red-950/20 to-slate-900',
-      Amber: 'from-amber-600/40 via-amber-950/30 to-slate-900'
-    };
-
-    const icons = {
-      Woody: Trees,
-      Citrus: Wind,
-      Floral: Flower2,
-      Amber: Flame
-    };
-
-    const IconComp = icons[category] || Droplet;
-    const gradient = gradients[category] || 'from-indigo-950/70 to-slate-900';
+    const product = STORE_PRODUCTS.find(p => p.id === id);
+    const imageUrl = product?.image || '';
 
     return (
-      <div className={`w-full h-44 bg-gradient-to-tr ${gradient} flex items-center justify-center relative overflow-hidden select-none border-b border-slate-100/10`}>
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-        <IconComp size={48} className="text-white/20 dark:text-white/10 transform rotate-12" />
+      <div className="w-full h-44 relative overflow-hidden select-none border-b border-slate-100/10 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-950">
+        <img
+          src={imageUrl}
+          alt={product?.name || category}
+          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+        />
         <div className="absolute bottom-4 left-4 text-left">
-          <span className="text-[9px] font-bold text-white/50 bg-white/10 px-2 py-0.5 rounded uppercase tracking-widest backdrop-blur-sm">
+          <span className="text-[9px] font-bold text-white bg-slate-900/70 dark:bg-black/70 px-2 py-0.5 rounded uppercase tracking-widest backdrop-blur-sm">
             {category}
           </span>
         </div>
@@ -291,6 +462,30 @@ export default function StorePage() {
               <option value="rating">Client Rating</option>
             </select>
 
+            {/* Location Selector */}
+            <div className="flex items-center gap-1.5 w-full sm:w-auto border border-slate-200 dark:border-slate-750 rounded-xl bg-white dark:bg-slate-900 px-2.5 py-1 select-none">
+              <button 
+                type="button"
+                onClick={handleDetectLocation}
+                disabled={isDetecting}
+                title="Detect My Location"
+                className={`text-amber-600 shrink-0 hover:text-amber-700 transition-colors p-0.5 cursor-pointer rounded-lg ${isDetecting ? 'animate-spin' : 'hover:scale-110 active:scale-95'}`}
+              >
+                <MapPin size={13} className={isDetecting ? "" : "animate-pulse"} />
+              </button>
+              <select
+                value={selectedLocation}
+                onChange={(e) => setSelectedLocation(e.target.value)}
+                className="w-full min-w-[155px] text-xs outline-none cursor-pointer bg-transparent text-slate-700 dark:text-slate-350 font-medium py-1.5 pr-2"
+              >
+                {locations.map((loc) => (
+                  <option key={loc} value={loc} className="dark:bg-slate-900">
+                    {loc} ({currencyMappings[loc]?.code || 'USD'})
+                  </option>
+                ))}
+              </select>
+            </div>
+
             {/* Cart Trigger */}
             <button
               onClick={() => setIsCartOpen(true)}
@@ -350,7 +545,7 @@ export default function StorePage() {
                   {/* Rating & Price */}
                   <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/30 pt-3">
                     <span className="text-xs font-black text-slate-850 dark:text-slate-100">
-                      ${product.price.toFixed(2)}
+                      {formatPrice(product.price)}
                     </span>
                     <div className="flex items-center gap-1 text-[10px] font-bold text-amber-500">
                       <Star size={11} className="fill-amber-500" />
@@ -447,7 +642,7 @@ export default function StorePage() {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-850 pt-4">
-                  <span className="text-lg font-black text-slate-900 dark:text-white">${selectedProduct.price.toFixed(2)}</span>
+                  <span className="text-lg font-black text-slate-900 dark:text-white">{formatPrice(selectedProduct.price)}</span>
                   <div className="flex gap-2">
                     <Button 
                       variant="secondary" 
@@ -532,7 +727,7 @@ export default function StorePage() {
                               </button>
                             </div>
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-slate-700 dark:text-slate-350">${(item.price * item.quantity).toFixed(2)}</span>
+                              <span className="text-xs font-bold text-slate-700 dark:text-slate-350">{formatPrice(item.price * item.quantity)}</span>
                               {/* Quantity Controls */}
                               <div className="flex items-center border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
                                 <button 
@@ -592,17 +787,17 @@ export default function StorePage() {
                       <div className="space-y-2 border-t border-slate-100 dark:border-slate-800/40 pt-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
                         <div className="flex justify-between">
                           <span>Subtotal</span>
-                          <span className="text-slate-800 dark:text-slate-200">${totals.subtotal.toFixed(2)}</span>
+                          <span className="text-slate-800 dark:text-slate-200">{formatPrice(totals.subtotal)}</span>
                         </div>
                         {totals.discount > 0 && (
                           <div className="flex justify-between text-amber-600 dark:text-amber-400">
                             <span>VIP Discount</span>
-                            <span>-${totals.discount.toFixed(2)}</span>
+                            <span>-{formatPrice(totals.discount)}</span>
                           </div>
                         )}
                         <div className="flex justify-between text-sm font-bold text-slate-905 dark:text-slate-50 border-t border-slate-100 dark:border-slate-800/40 pt-3">
                           <span>Grand Total</span>
-                          <span>${totals.total.toFixed(2)}</span>
+                          <span>{formatPrice(totals.total)}</span>
                         </div>
                       </div>
 
@@ -794,7 +989,7 @@ export default function StorePage() {
                       {cart.map(item => (
                         <div key={item.id} className="flex justify-between text-xs font-semibold">
                           <span className="text-slate-500">{item.name} (x{item.quantity})</span>
-                          <span className="text-slate-800 dark:text-slate-200">${(item.price * item.quantity).toFixed(2)}</span>
+                          <span className="text-slate-800 dark:text-slate-200">{formatPrice(item.price * item.quantity)}</span>
                         </div>
                       ))}
                     </div>
@@ -807,12 +1002,12 @@ export default function StorePage() {
                       {totals.discount > 0 && (
                         <div className="flex justify-between text-amber-600">
                           <span>VIP Discount</span>
-                          <span>-${totals.discount.toFixed(2)}</span>
+                          <span>-{formatPrice(totals.discount)}</span>
                         </div>
                       )}
                       <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white pt-2 border-t border-slate-105/10">
                         <span>Total Balance</span>
-                        <span>${totals.total.toFixed(2)}</span>
+                        <span>{formatPrice(totals.total)}</span>
                       </div>
                     </div>
                   </div>
