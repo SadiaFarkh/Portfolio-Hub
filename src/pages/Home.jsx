@@ -5,13 +5,11 @@ import {
   Search, 
   Sparkles, 
   ArrowRight, 
-  ArrowUpRight,
-  CheckCircle 
+  ArrowUpRight
 } from 'lucide-react';
 
 import { 
-  PORTFOLIO_PROJECTS, 
-  TIMELINE_MILESTONES 
+  PORTFOLIO_PROJECTS
 } from '../data/portfolioData';
 
 import SEO from '../components/SEO';

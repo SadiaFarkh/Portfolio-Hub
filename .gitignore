@@ -10,7 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-*.local
+# Environment variables
+.env
+.env.*
+
+# Framework directories
+.next
+out
+.vercel
 
 # Editor directories and files
 .vscode/*
@@ -23,10 +30,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Large files
+# Large files and ZIPs
 *.zip
+**/*.zip
 
 # Python cache
 __pycache__/
-
-.vercel

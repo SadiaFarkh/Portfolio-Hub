@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ca8a04">
+    <link rel="apple-touch-icon" href="assets/hero.jpg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="description" content="Perfume Haven - Experience the art of liquid luxury. Discover our premium collection of hand-crafted artisan perfumes and find your signature scent.">
+    <meta name="keywords" content="luxury perfume, boutique fragrance, signature scent, scent finder, premium perfumes, oud royale, rose amour, citrus breeze">
+    <title>Perfume Haven | Luxury Fragrances & Signature Scents</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcement-bar">
+        <div class="announcement-content">
+            <span>Complimentary premium courier shipping on orders over $150</span>
+            <span class="divider">•</span>
+            <span>Enjoy 15% off with VIP code: <strong class="coupon-code">HAVEN15</strong></span>
+        </div>
+        <button class="announcement-close" id="announcement-close-btn" aria-label="Close announcement">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <span class="logo-text">PERFUME HAVEN</span>
+            </a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li class="nav-item-dropdown">
+                    <a href="#collection" class="nav-link">Collection <i data-lucide="chevron-down" class="nav-chevron"></i></a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid">
+                            <div class="mega-menu-col">
+                                <h5>Scent Notes</h5>
+                                <ul>
+                                    <li><a href="#collection" data-filter="Woody" class="mega-filter-link"><i data-lucide="trees"></i> Woody &amp; Earthy</a></li>
+                                    <li><a href="#collection" data-filter="Floral" class="mega-filter-link"><i data-lucide="flower-2"></i> Romantic Floral</a></li>
+                                    <li><a href="#collection" data-filter="Citrus" class="mega-filter-link"><i data-lucide="wind"></i> Fresh Citrus</a></li>
+                                    <li><a href="#collection" data-filter="Amber" class="mega-filter-link"><i data-lucide="flame"></i> Amber &amp; Spice</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-col">
+                                <h5>Explore Experience</h5>
+                                <ul>
+                                    <li><a href="#quiz-section"><i data-lucide="compass"></i> Scent Finder Quiz</a></li>
+                                    <li><a href="#journey"><i data-lucide="beaker"></i> Our Distillation Journey</a></li>
+                                    <li><a href="#reviews"><i data-lucide="star"></i> Client Testimonials</a></li>
+                                    <li><a href="#profile-section"><i data-lucide="user"></i> VIP Portal</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-col col-featured">
+                                <div class="mega-featured-card">
+                                    <span class="tag">Private Reserve</span>
+                                    <h4>Oud Royale</h4>
+                                    <p>Exotic agarwood, amber, and spice.</p>
+                                    <a href="#collection" class="btn-text mega-featured-cta" data-id="1">View Fragrance <i data-lucide="arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#quiz-section" class="nav-link">Scent Finder</a></li>
+                <li><a href="#journey" class="nav-link">Our Journey</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#profile-section" class="nav-link">VIP Portal</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Search Icon and Dialog -->
+                <div class="search-container">
+                    <button class="nav-action-btn" id="search-toggle-btn" aria-label="Search fragrances">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <!-- Live Search Dropdown -->
+                    <div class="live-search-panel" id="live-search-panel">
+                        <div class="search-input-wrapper">
+                            <i data-lucide="search" class="search-icon-inside"></i>
+                            <input type="text" id="live-search-input" placeholder="Search notes, names or mood..." autocomplete="off">
+                            <button id="search-clear-btn" aria-label="Clear search"><i data-lucide="x"></i></button>
+                        </div>
+                        <div class="live-search-results" id="live-search-results">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                
+                <button class="nav-action-btn dir-toggle" id="dir-toggle-btn" aria-label="Toggle layout direction" style="font-size: 0.75rem; font-weight: 700; font-family: var(--font-body);">
+                    <span>LTR</span>
+                </button>
+                
+                <button class="cart-btn" id="cart-toggle-btn" aria-label="Open shopping cart">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                
+                <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu">
+        <div class="mobile-menu-container">
+            <button class="mobile-menu-close" id="mobile-menu-close-btn" aria-label="Close menu">
+                <i data-lucide="x"></i>
+            </button>
+            <ul class="mobile-nav-links">
+                <li><a href="#collection" class="mobile-link">Collection</a></li>
+                <li><a href="#quiz-section" class="mobile-link">Scent Finder</a></li>
+                <li><a href="#journey" class="mobile-link">Our Journey</a></li>
+                <li><a href="#reviews" class="mobile-link">Reviews</a></li>
+                <li><a href="#profile-section" class="mobile-link">VIP Portal</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section (Slider version) -->
+    <header class="hero-section" id="home">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-slider" id="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-slide="1">
+                <div class="hero-container max-width-container">
+                    <div class="hero-content">
+                        <span class="hero-tagline animate-fade-in">AN EXQUISITE SENSORY EXPERIENCE</span>
+                        <h1 class="hero-title animate-fade-in delay-1">The Art of <br><span class="gradient-text">Liquid Luxury</span></h1>
+                        <p class="hero-description animate-fade-in delay-2">
+                            Crafted for the connoisseurs of fine living. Discover our curated collection of botanical masterpieces, designed to evoke emotions and capture timeless memories.
+                        </p>
+                        <div class="hero-actions animate-fade-in delay-3">
+                            <a href="#collection" class="btn btn-primary">Explore Collection</a>
+                            <a href="#quiz-section" class="btn btn-secondary">Find Your Scent</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual animate-fade-in delay-2">
+                        <div class="hero-glass-card">
+                            <div class="hero-image-wrapper">
+                                <img src="assets/hero.jpg" alt="Luxury perfume display" class="hero-image">
+                            </div>
+                            <div class="hero-glass-card-info">
+                                <span class="card-tag">Featured Scent</span>
+                                <h3>Oud Royale</h3>
+                                <p>Exotic agarwood, amber, and spice.</p>
+                                <div class="card-footer">
+                                    <span class="price">$185.00</span>
+                                    <button class="btn-quick-add" data-id="1">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-slide="2">
+                <div class="hero-container max-width-container">
+                    <div class="hero-content">
+                        <span class="hero-tagline">SUMMER CONCENTRATES</span>
+                        <h1 class="hero-title">Sparkling<br><span class="gradient-text">Citrus Breeze</span></h1>
+                        <p class="hero-description">
+                            Italian bergamot, fresh lime, and mineral sea salt. An olfactory splash that mimics clear blue waves breaking on warm Mediterranean cliffs.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#collection" class="btn btn-primary filter-category-action" data-category="Citrus">Shop Citrus</a>
+                            <a href="#quiz-section" class="btn btn-secondary">Retake consultation</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-glass-card">
+                            <div class="hero-image-wrapper">
+                                <img src="assets/citrus_breeze.jpg" alt="Citrus Breeze" class="hero-image">
+                            </div>
+                            <div class="hero-glass-card-info">
+                                <span class="card-tag">Fresh Collection</span>
+                                <h3>Citrus Breeze</h3>
+                                <p>Bergamot, lemon, and crisp driftwood.</p>
+                                <div class="card-footer">
+                                    <span class="price">$145.00</span>
+                                    <button class="btn-quick-add" data-id="2">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider controls -->
+            <div class="slider-controls">
+                <button class="slider-dot active" data-slide="1" aria-label="Go to slide 1"></button>
+                <button class="slider-dot" data-slide="2" aria-label="Go to slide 2"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Luxury Features Bar -->
+        <section class="features-bar">
+            <div class="features-container max-width-container">
+                <div class="feature-item">
+                    <i data-lucide="sparkles"></i>
+                    <div>
+                        <h4>Rare Botanicals</h4>
+                        <p>Sourced from around the globe</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i data-lucide="award"></i>
+                    <div>
+                        <h4>Artisan Craftsmanship</h4>
+                        <p>Hand-blended in micro batches</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i data-lucide="package-open"></i>
+                    <div>
+                        <h4>Exquisite Packaging</h4>
+                        <p>Perfect for gifting or display</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scent Finder Quiz Section -->
+        <section class="quiz-section" id="quiz-section">
+            <div class="max-width-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Interactive Finder</span>
+                    <h2 class="section-title">Discover Your Signature Scent</h2>
+                    <p class="section-subtitle">Answer a few elegant questions, and our scent matching algorithm will recommend the perfect perfume for your personality.</p>
+                </div>
+
+                <div class="quiz-widget glass-panel" id="quiz-widget">
+                    <!-- Step 0: Intro (Initial state) -->
+                    <div class="quiz-step active" id="quiz-step-0">
+                        <div class="quiz-intro-content">
+                            <div class="quiz-intro-icon">
+                                <i data-lucide="compass" class="glow-icon"></i>
+                            </div>
+                            <h3>Find Your Scent Profile</h3>
+                            <p>Fragrance is personal. Let us guide you to the scent that complements your mood, environment, and style.</p>
+                            <button class="btn btn-primary" id="start-quiz-btn">Begin Fragrance Consultation</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Vibe -->
+                    <div class="quiz-step" id="quiz-step-1">
+                        <span class="quiz-progress">Question 1 of 3</span>
+                        <h3>Which vibe best represents your personality?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-card" data-key="vibe" data-value="fresh">
+                                <div class="option-icon"><i data-lucide="wind"></i></div>
+                                <span>Fresh &amp; Energizing</span>
+                                <p>Crisp citrus, sea breeze, and green herbs.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="vibe" data-value="warm">
+                                <div class="option-icon"><i data-lucide="flame"></i></div>
+                                <span>Warm &amp; Sensual</span>
+                                <p>Rich amber, sweet vanilla, and spices.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="vibe" data-value="elegant">
+                                <div class="option-icon"><i data-lucide="flower-2"></i></div>
+                                <span>Elegant &amp; Floral</span>
+                                <p>Velvety roses, jasmine, and fresh blossoms.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="vibe" data-value="mysterious">
+                                <div class="option-icon"><i data-lucide="moon"></i></div>
+                                <span>Mysterious &amp; Deep</span>
+                                <p>Smoky incense, dark woods, and leather.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Getaway -->
+                    <div class="quiz-step" id="quiz-step-2">
+                        <span class="quiz-progress">Question 2 of 3</span>
+                        <h3>What is your ideal sensory escape?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-card" data-key="getaway" data-value="coast">
+                                <div class="option-icon"><i data-lucide="palmtree"></i></div>
+                                <span>Mediterranean Coast</span>
+                                <p>Sun-drenched cliffs, salty waves, lemons.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="getaway" data-value="desert">
+                                <div class="option-icon"><i data-lucide="compass"></i></div>
+                                <span>Arabian Night Oasis</span>
+                                <p>Warm desert winds, incense, golden dunes.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="getaway" data-value="garden">
+                                <div class="option-icon"><i data-lucide="sprout"></i></div>
+                                <span>English Rose Garden</span>
+                                <p>Morning dew on petals, soft rain, green lawns.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="getaway" data-value="forest">
+                                <div class="option-icon"><i data-lucide="trees"></i></div>
+                                <span>Ancient Red Wood Forest</span>
+                                <p>Damp moss, towering pines, sandalwood.</p>
+                            </button>
+                        </div>
+                        <div class="quiz-step-actions">
+                            <button class="btn-text" id="prev-step-2"><i data-lucide="arrow-left"></i> Back</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Strength -->
+                    <div class="quiz-step" id="quiz-step-3">
+                        <span class="quiz-progress">Question 3 of 3</span>
+                        <h3>How do you prefer your fragrance to linger?</h3>
+                        <div class="quiz-options">
+                            <button class="quiz-option-card" data-key="strength" data-value="subtle">
+                                <div class="option-icon"><i data-lucide="leaf"></i></div>
+                                <span>Subtle &amp; Intimate</span>
+                                <p>Whispers close to the skin, perfect for day wear.</p>
+                            </button>
+                            <button class="quiz-option-card" data-key="strength" data-value="bold">
+                                <div class="option-icon"><i data-lucide="crown"></i></div>
+                                <span>Bold &amp; Enveloping</span>
+                                <p>Makes a statement, fills the room, lasts all night.</p>
+                            </button>
+                        </div>
+                        <div class="quiz-step-actions">
+                            <button class="btn-text" id="prev-step-3"><i data-lucide="arrow-left"></i> Back</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Results -->
+                    <div class="quiz-step" id="quiz-step-result">
+                        <div class="result-container">
+                            <div class="result-visual">
+                                <img src="" alt="Recommended Perfume" id="result-perfume-img">
+                            </div>
+                            <div class="result-info">
+                                <span class="result-badge">YOUR PERFECT MATCH</span>
+                                <h3 id="result-perfume-name">Scent Name</h3>
+                                <p class="result-match-reason" id="result-perfume-reason">Why this fits you...</p>
+                                <div class="result-notes-grid">
+                                    <div class="note-pill"><span id="result-note-1">Note 1</span></div>
+                                    <div class="note-pill"><span id="result-note-2">Note 2</span></div>
+                                    <div class="note-pill"><span id="result-note-3">Note 3</span></div>
+                                </div>
+                                <div class="result-actions">
+                                    <button class="btn btn-primary" id="result-add-to-cart-btn">Add to Cart - <span id="result-perfume-price">$0.00</span></button>
+                                    <button class="btn btn-secondary" id="result-view-details-btn">View Full Details</button>
+                                    <button class="btn-text" id="restart-quiz-btn"><i data-lucide="rotate-ccw"></i> Retake Quiz</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Collection Section -->
+        <section class="collection-section" id="collection">
+            <div class="max-width-container">
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--text-muted); margin-bottom: 3rem;">
+                    <a href="#" style="transition: var(--transition-snappy);">Home</a>
+                    <span style="margin: 0 0.5rem; color:var(--color-cta);">/</span>
+                    <span style="color:var(--text-color); font-weight:600;" id="breadcrumb-active">Collection</span>
+                </nav>
+
+                <div class="section-header text-center">
+                    <span class="section-tag">Our Masterpieces</span>
+                    <h2 class="section-title">The Curated Collection</h2>
+                    <p class="section-subtitle">Explore our boutique collection of exquisite fragrances. Each scent has been precision-distilled using only the finest ingredients.</p>
+                    
+                    <!-- Filters -->
+                    <div class="collection-controls">
+                        <div class="filter-group" id="shop-categories">
+                            <button class="filter-btn active" data-filter="all">All Scents</button>
+                            <button class="filter-btn" data-filter="Woody">Woody</button>
+                            <button class="filter-btn" data-filter="Floral">Floral</button>
+                            <button class="filter-btn" data-filter="Citrus">Citrus</button>
+                            <button class="filter-btn" data-filter="Amber">Amber</button>
+                        </div>
+                        <div class="sorting-group" style="display:flex; align-items:center; gap:1rem;">
+                            <label for="sort-select" class="sr-only">Sort by</label>
+                            <select id="sort-select" class="input sort-select" aria-label="Sort products">
+                                <option value="default">Default Sorting</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                            <div class="mode-select-group" id="layout-mode-select" style="display:flex; gap:0.25rem; border: 1px solid var(--border-color); border-radius:30px; padding:0.25rem;">
+                                <button class="btn btn-xs scroll-mode-btn active" data-mode="pagination" style="padding: 0.35rem 0.75rem; font-size:0.65rem; border-radius:20px;">Pages</button>
+                                <button class="btn btn-xs scroll-mode-btn" data-mode="infinite" style="padding: 0.35rem 0.75rem; font-size:0.65rem; border-radius:20px; background:none; border:none; color:var(--text-muted);">Infinite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Products will be dynamically inserted here via JS -->
+                </div>
+
+                <!-- Pagination UI Controls -->
+                <div class="pagination-container" id="pagination-controls" style="display:flex; justify-content:center; align-items:center; gap:1.5rem; margin-top:4rem;">
+                    <button class="btn btn-secondary btn-xs" id="pagination-prev-btn" aria-label="Previous page"><i data-lucide="chevron-left"></i> Previous</button>
+                    <span style="font-size:0.85rem; font-weight:600; letter-spacing:0.05em;" id="pagination-info">Page 1 of 2</span>
+                    <button class="btn btn-secondary btn-xs" id="pagination-next-btn" aria-label="Next page">Next <i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Journey Story Section -->
+        <section class="journey-section" id="journey">
+            <div class="journey-bg"></div>
+            <div class="max-width-container journey-grid">
+                <div class="journey-visual">
+                    <div class="journey-card glass-panel">
+                        <div class="distillation-illustration">
+                            <div class="flask-container">
+                                <div class="droplet-animation"></div>
+                                <i data-lucide="beaker" class="flask-icon"></i>
+                            </div>
+                            <div class="notes-cloud">
+                                <span class="cloud-note top">JASMINE</span>
+                                <span class="cloud-note middle">OUD</span>
+                                <span class="cloud-note bottom">AMBER</span>
+                            </div>
+                        </div>
+                        <h3>Distillation Science</h3>
+                        <p>We combine centuries-old French perfumery practices with modern chromatographic analytics to verify absolute purity of every single batch.</p>
+                    </div>
+                </div>
+                <div class="journey-content">
+                    <span class="section-tag">Pure Alchemy</span>
+                    <h2 class="section-title">Born from Rare Earth</h2>
+                    <p class="journey-text">
+                        At Perfume Haven, we believe a fragrance should be more than a scent—it is a silent language, a key that unlocks long-forgotten memories, and an extension of your soul.
+                    </p>
+                    <p class="journey-text">
+                        Our perfumers traverse the globe to source the rarest ingredients: wild agarwood from the deep forests of Assam, Bulgarian roses harvested at dawn when their scent is sweetest, and sparkling bergamot from sun-drenched orchards in Calabria.
+                    </p>
+                    <div class="journey-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Organic Botanicals</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">48h</span>
+                            <span class="stat-label">Fragrance Longevity</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Months Matured</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIP Portal & Tabs Section -->
+        <section class="profile-section" id="profile-section">
+            <div class="max-width-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Exclusive Access</span>
+                    <h2 class="section-title">VIP Client Portal</h2>
+                    <p class="section-subtitle">Manage your profile, view order histories, and track your personalized scent wishlist.</p>
+                </div>
+
+                <div class="profile-portal-grid">
+                    <div class="portal-sidebar glass-panel">
+                        <div class="portal-user-meta" id="portal-user-meta-display">
+                            <!-- Injected dynamically -->
+                        </div>
+                        <div class="portal-tabs">
+                            <button class="portal-tab-btn active" data-tab="account"><i data-lucide="user"></i> Account Settings</button>
+                            <button class="portal-tab-btn" data-tab="orders"><i data-lucide="package"></i> Order History</button>
+                            <button class="portal-tab-btn" data-tab="wishlist"><i data-lucide="heart"></i> Scent Wishlist</button>
+                            <button class="portal-tab-btn" data-tab="recent"><i data-lucide="history"></i> Recently Viewed</button>
+                        </div>
+                    </div>
+
+                    <div class="portal-content glass-panel" id="portal-content-box">
+                        <!-- Tab Content 1: Account Settings -->
+                        <div class="portal-tab-pane active" id="tab-account">
+                            <h3>Account &amp; Delivery Profile</h3>
+                            <form id="portal-profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-name-input">Full Name</label>
+                                        <input type="text" id="profile-name-input" class="input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-email-input">Email Address</label>
+                                        <input type="email" id="profile-email-input" class="input" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-phone-input">VIP Hotline Contact</label>
+                                        <input type="text" id="profile-phone-input" class="input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-country-input">Default Shipping Country</label>
+                                        <input type="text" id="profile-country-input" class="input" placeholder="e.g. United States">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label for="profile-address-input">Street Address</label>
+                                        <input type="text" id="profile-address-input" class="input">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-city-input">City</label>
+                                        <input type="text" id="profile-city-input" class="input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-zip-input">Postal ZIP Code</label>
+                                        <input type="text" id="profile-zip-input" class="input">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                            </form>
+                        </div>
+
+                        <!-- Tab Content 2: Order History -->
+                        <div class="portal-tab-pane" id="tab-orders">
+                            <h3>Order Archive</h3>
+                            <div class="order-list" id="portal-orders-list">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Tab Content 3: Wishlist -->
+                        <div class="portal-tab-pane" id="tab-wishlist">
+                            <h3>Scent Wishlist</h3>
+                            <div class="wishlist-grid" id="portal-wishlist-grid">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Tab Content 4: Recently Viewed -->
+                        <div class="portal-tab-pane" id="tab-recent">
+                            <h3>Recently Viewed Fragrances</h3>
+                            <div class="recent-grid" id="portal-recent-grid">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <div class="max-width-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Testimonials</span>
+                    <h2 class="section-title">Whispers of Admiration</h2>
+                    <p class="section-subtitle">Hear from our discerning clientele who have chosen Perfume Haven as their signature olfactory seal.</p>
+                </div>
+
+                <div class="reviews-grid" id="reviews-grid">
+                    <!-- Reviews will be generated here -->
+                </div>
+
+                <!-- Add Review Form -->
+                <div class="add-review-container glass-panel">
+                    <h3>Leave Your Mark</h3>
+                    <p class="form-desc">Share your olfactory experience with us.</p>
+                    <form id="review-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="review-name">Name</label>
+                                <input type="text" id="review-name" required placeholder="Your Name" class="input">
+                            </div>
+                            <div class="form-group">
+                                <label for="review-perfume">Scent Reviewed</label>
+                                <select id="review-perfume" required class="input select-input">
+                                    <option value="Oud Royale">Oud Royale</option>
+                                    <option value="Citrus Breeze">Citrus Breeze</option>
+                                    <option value="Rose Amour">Rose Amour</option>
+                                    <option value="Midnight Amber">Midnight Amber</option>
+                                    <option value="Neroli Bliss">Neroli Bliss</option>
+                                    <option value="Santal Silk">Santal Silk</option>
+                                    <option value="Jasmine Dream">Jasmine Dream</option>
+                                    <option value="Vanilla Woods">Vanilla Woods</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Rating</label>
+                            <div class="rating-stars-input" id="rating-input">
+                                <button type="button" data-rating="1" aria-label="1 Star"><i data-lucide="star"></i></button>
+                                <button type="button" data-rating="2" aria-label="2 Stars"><i data-lucide="star"></i></button>
+                                <button type="button" data-rating="3" aria-label="3 Stars"><i data-lucide="star"></i></button>
+                                <button type="button" data-rating="4" aria-label="4 Stars"><i data-lucide="star"></i></button>
+                                <button type="button" data-rating="5" class="active" aria-label="5 Stars"><i data-lucide="star"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="review-comment">Olfactory Notes &amp; Thoughts</label>
+                            <textarea id="review-comment" rows="4" required placeholder="Describe how the scent develops on your skin, its longevity, and the feelings it evokes..." class="input"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq" style="padding: 6rem 0; border-top: 1px solid var(--border-color);">
+            <div class="max-width-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Curated Answers</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Learn more about our artisan distillation techniques, shipping, and custom scent configurations.</p>
+                </div>
+
+                <div class="faq-grid" style="max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:1.5rem;">
+                    <!-- FAQ 1 -->
+                    <div class="faq-card glass-panel" style="padding: 1.5rem; cursor:pointer; transition: var(--transition-snappy);">
+                        <div class="faq-header" style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:1.1rem; font-weight:600;">How should I store my artisan perfume?</h4>
+                            <i data-lucide="plus" class="faq-icon" style="color:var(--color-cta); transition: transform 0.3s ease;"></i>
+                        </div>
+                        <div class="faq-answer" style="max-height:0; overflow:hidden; transition: max-height 0.3s ease; color:var(--text-muted); font-size:0.9rem; font-weight:300; margin-top:0;">
+                            <p style="padding-top:1rem;">To protect the delicate natural botanical distillations, store your bottle in a cool, dark place away from direct sunlight, humidity, and rapid temperature changes. The original signature box is ideal for preservation.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="faq-card glass-panel" style="padding: 1.5rem; cursor:pointer; transition: var(--transition-snappy);">
+                        <div class="faq-header" style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:1.1rem; font-weight:600;">What is the differences in perfume concentrations?</h4>
+                            <i data-lucide="plus" class="faq-icon" style="color:var(--color-cta); transition: transform 0.3s ease;"></i>
+                        </div>
+                        <div class="faq-answer" style="max-height:0; overflow:hidden; transition: max-height 0.3s ease; color:var(--text-muted); font-size:0.9rem; font-weight:300; margin-top:0;">
+                            <p style="padding-top:1rem;">Our collection features exclusively *Extrait de Parfum* and *Eau de Parfum*. Extraits contain 20-30% concentration of raw aromatic oils, providing up to 24-48 hours of intimate longevity. Eau de Parfums feature 15-20% concentration, perfect for daytime radiance.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="faq-card glass-panel" style="padding: 1.5rem; cursor:pointer; transition: var(--transition-snappy);">
+                        <div class="faq-header" style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:1.1rem; font-weight:600;">Are the botanical ingredients ethically sourced?</h4>
+                            <i data-lucide="plus" class="faq-icon" style="color:var(--color-cta); transition: transform 0.3s ease;"></i>
+                        </div>
+                        <div class="faq-answer" style="max-height:0; overflow:hidden; transition: max-height 0.3s ease; color:var(--text-muted); font-size:0.9rem; font-weight:300; margin-top:0;">
+                            <p style="padding-top:1rem;">Yes. We source wild, organically harvested elements directly from local cultivators. Our Bulgarian rose growers, Indian Oud harvesters, and Italian Citrus orchards are audited quarterly to guarantee fair labor and eco-sustainable harvesting practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact" style="padding: 6rem 0; border-top: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.01);">
+            <div class="max-width-container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Private Concierge</span>
+                    <h2 class="section-title">Connect with Us</h2>
+                    <p class="section-subtitle">Reach out for bespoke inquiries, custom reserve orders, or private fragrance consultation.</p>
+                </div>
+
+                <div class="contact-container glass-panel" style="max-width:700px; margin:0 auto; padding:3rem;">
+                    <form id="contact-form" style="display:flex; flex-direction:column; gap:1.5rem;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" class="input" required placeholder="Gemma Ward">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="input" required placeholder="gemma@concierge.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Inquiry Subject</label>
+                            <select id="contact-subject" class="input select-input">
+                                <option value="Bespoke Sourcing">Private Reserve Botanical Sourcing</option>
+                                <option value="VIP Concierge">VIP Account Concierge Support</option>
+                                <option value="Custom Distillation">Custom Batch Distillation Inquiries</option>
+                                <option value="Feedback">Press &amp; Editorial feedback</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Inquiry Notes</label>
+                            <textarea id="contact-message" rows="5" class="input" required placeholder="Describe your request in detail..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Submit Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Error Screen Simulators (Footer Tools) -->
+    <div style="text-align:center; padding: 2rem; background:rgba(0,0,0,0.2); font-size:0.75rem; border-top:1px solid var(--border-color); display:flex; justify-content:center; gap:2rem;">
+        <span style="color:var(--text-muted);">Simulate Page Views:</span>
+        <button id="trigger-404-btn" style="color:var(--color-cta); cursor:pointer; font-weight:600;">404 Page</button>
+        <button id="trigger-500-btn" style="color:var(--color-cta); cursor:pointer; font-weight:600;">500 Page</button>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top-btn" aria-label="Back to top" style="position:fixed; bottom:2rem; left:2rem; z-index:900; width:44px; height:44px; border-radius:50%; background:var(--bg-panel-solid); border:1px solid var(--border-color); color:var(--text-color); display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; visibility:hidden; transition:var(--transition-smooth); box-shadow:var(--shadow-lg);">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <!-- Simulated 404 Modal Overlay -->
+    <div class="modal-overlay" id="modal-404-overlay">
+        <div class="modal" style="max-width:480px; text-align:center; padding:3rem;">
+            <button class="modal-close" id="modal-404-close" aria-label="Close 404 page"><i data-lucide="x"></i></button>
+            <div style="margin-bottom:1.5rem;"><i data-lucide="wind" style="width:48px; height:48px; color:var(--color-cta);" class="glow-icon"></i></div>
+            <h3 style="font-size:2.2rem; margin-bottom:0.5rem;">Scent Dispersed</h3>
+            <span class="section-tag" style="margin-bottom:1.5rem;">ERROR CODE 404</span>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; font-weight:300; margin-bottom:2rem;">
+                The fragrance trail you are looking for has completely evaporated. The page may have migrated or is no longer in distillation.
+            </p>
+            <button class="btn btn-primary" onclick="document.getElementById('modal-404-overlay').classList.remove('active'); window.location.hash='#collection';">Return to Boutique</button>
+        </div>
+    </div>
+
+    <!-- Simulated 500 Modal Overlay -->
+    <div class="modal-overlay" id="modal-500-overlay">
+        <div class="modal" style="max-width:480px; text-align:center; padding:3rem;">
+            <button class="modal-close" id="modal-500-close" aria-label="Close 500 page"><i data-lucide="x"></i></button>
+            <div style="margin-bottom:1.5rem;"><i data-lucide="flame" style="width:48px; height:48px; color:#ef4444;" class="glow-icon"></i></div>
+            <h3 style="font-size:2.2rem; margin-bottom:0.5rem; color:#ef4444;">Chamber Disrupted</h3>
+            <span class="section-tag" style="margin-bottom:1.5rem; color:#ef4444;">ERROR CODE 500</span>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7; font-weight:300; margin-bottom:2rem;">
+                Our distilling apparatus is experiencing an unexpected thermal pressure variance. Our engineers are currently stabilizing the chamber.
+            </p>
+            <button class="btn btn-secondary" onclick="document.getElementById('modal-500-overlay').classList.remove('active');">Close Preview</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-width-container footer-grid">
+            <div class="footer-brand">
+                <span class="footer-logo">PERFUME HAVEN</span>
+                <p>Curating olfactory luxury and memories since 2024. Hand-blended botanical excellence.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#collection" data-filter="Woody" class="footer-filter-link">Woody Scents</a></li>
+                    <li><a href="#collection" data-filter="Floral" class="footer-filter-link">Floral Scents</a></li>
+                    <li><a href="#collection" data-filter="Citrus" class="footer-filter-link">Citrus Scents</a></li>
+                    <li><a href="#collection" data-filter="Amber" class="footer-filter-link">Amber Scents</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4>Experience</h4>
+                <ul>
+                    <li><a href="#quiz-section">Scent Finder Quiz</a></li>
+                    <li><a href="#journey">The Distillery</a></li>
+                    <li><a href="#reviews">Client Reviews</a></li>
+                    <li><a href="#profile-section">VIP Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Scented Letters</h4>
+                <p>Subscribe to receive exclusive access to small-batch micro distillations and private seasonal releases.</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="email@address.com" required class="input" aria-label="Email address">
+                    <button type="submit" class="btn btn-primary" aria-label="Subscribe">Subscribe</button>
+                </form>
+                <p class="success-message" id="newsletter-success">Thank you for joining our private list.</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Perfume Haven. All rights reserved. Hand-crafted with liquid luxury.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar (Drawer) -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Olfactory Safe (<span id="cart-drawer-count">0</span>)</h3>
+            <button class="cart-close-btn" id="cart-close-btn" aria-label="Close cart">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Cart items will be loaded dynamically via JS -->
+        </div>
+        <div class="cart-footer">
+            <!-- Coupon UI inside Cart Drawer -->
+            <div class="cart-coupon-ui">
+                <div class="coupon-input-wrapper">
+                    <input type="text" id="cart-coupon-input" placeholder="Promo code (e.g. HAVEN15)" class="input">
+                    <button class="btn btn-secondary" id="apply-coupon-btn">Apply</button>
+                </div>
+                <div class="applied-coupon-badge" id="applied-coupon-badge">
+                    <!-- Dynamic code tag -->
+                </div>
+            </div>
+            
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <span class="cart-subtotal" id="cart-subtotal">$0.00</span>
+            </div>
+            <div class="cart-summary-row discount-row" id="cart-discount-row">
+                <span>Discount</span>
+                <span class="cart-discount" id="cart-discount">-$0.00</span>
+            </div>
+            <div class="cart-summary-row total-row">
+                <span>Grand Total</span>
+                <span class="cart-grand-total" id="cart-grand-total">$0.00</span>
+            </div>
+            <p class="cart-tax-info">Complimentary secure shipping and signature packaging included.</p>
+            <button class="btn btn-primary btn-checkout" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Floating Product Compare Drawer (slides up from bottom) -->
+    <div class="compare-drawer" id="compare-drawer">
+        <div class="compare-drawer-header">
+            <h4>Compare Fragrances (<span id="compare-count">0</span>/3)</h4>
+            <div class="compare-drawer-actions">
+                <button class="btn btn-primary btn-xs" id="compare-trigger-btn">Compare Details</button>
+                <button class="compare-drawer-close" id="compare-drawer-close-btn" aria-label="Close compare list"><i data-lucide="chevron-down"></i></button>
+            </div>
+        </div>
+        <div class="compare-drawer-items" id="compare-drawer-items">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- Product Details Modal (Quick View) -->
+    <div class="modal-overlay" id="product-modal-overlay">
+        <div class="modal product-modal" id="product-modal">
+            <button class="modal-close" id="product-modal-close" aria-label="Close product details">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-content-grid" id="modal-product-details">
+                <!-- Loaded dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Compare Details Modal -->
+    <div class="modal-overlay" id="compare-modal-overlay">
+        <div class="modal compare-modal" id="compare-modal">
+            <button class="modal-close" id="compare-modal-close" aria-label="Close comparison details">
+                <i data-lucide="x"></i>
+            </button>
+            <h3>Olfactory Comparison</h3>
+            <p class="compare-modal-desc">Review details side-by-side to choose your matching concentrate.</p>
+            <div class="compare-table-wrapper">
+                <table class="compare-table" id="compare-table">
+                    <!-- Dynamic comparison table -->
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal-overlay">
+        <div class="modal checkout-modal" id="checkout-modal">
+            <button class="modal-close" id="checkout-modal-close" aria-label="Close checkout">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="checkout-container" id="checkout-container">
+                <h3>Secure Checkout</h3>
+                <div class="checkout-steps-indicator">
+                    <span class="indicator-step active" id="step-ind-1">1. Delivery</span>
+                    <span class="indicator-step" id="step-ind-2">2. Payment</span>
+                    <span class="indicator-step" id="step-ind-3">3. Review</span>
+                </div>
+
+                <form id="checkout-form">
+                    <!-- Step 1: Shipping Info -->
+                    <div class="checkout-form-step active" id="checkout-form-1">
+                        <h4>Shipping Details</h4>
+                        <div class="form-group">
+                            <label for="shipping-name">Full Name</label>
+                            <input type="text" id="shipping-name" required class="input" placeholder="Alexander Wright">
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-email">Email Address</label>
+                            <input type="email" id="shipping-email" required class="input" placeholder="alexander@luxury.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-address">Delivery Address</label>
+                            <input type="text" id="shipping-address" required class="input" placeholder="742 Evergreen Terrace">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shipping-city">City</label>
+                                <input type="text" id="shipping-city" required class="input" placeholder="New York">
+                            </div>
+                            <div class="form-group">
+                                <label for="shipping-zip">ZIP / Postal Code</label>
+                                <input type="text" id="shipping-zip" required class="input" placeholder="10001">
+                            </div>
+                        </div>
+                        <div class="checkout-actions">
+                            <button type="button" class="btn btn-primary" id="checkout-to-step-2">Continue to Payment</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment Details -->
+                    <div class="checkout-form-step" id="checkout-form-2">
+                        <h4>Payment Method</h4>
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="credit-card" class="input-icon"></i>
+                                <input type="text" id="card-number" required class="input" placeholder="4111 2222 3333 4444" pattern="[0-9\s]{13,19}">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-expiry">Expiry Date</label>
+                                <input type="text" id="card-expiry" required class="input" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="password" id="card-cvv" required class="input" placeholder="•••" pattern="[0-9]{3,4}">
+                            </div>
+                        </div>
+                        <div class="checkout-actions">
+                            <button type="button" class="btn-text" id="checkout-to-step-1"><i data-lucide="arrow-left"></i> Shipping</button>
+                            <button type="button" class="btn btn-primary" id="checkout-to-step-3">Review Order</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Review Details -->
+                    <div class="checkout-form-step" id="checkout-form-3">
+                        <h4>Review &amp; Place Order</h4>
+                        <div class="order-summary-box glass-panel">
+                            <h5>Order Items</h5>
+                            <div class="summary-items" id="checkout-summary-items">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <hr class="summary-divider">
+                            <div class="summary-row" id="checkout-coupon-row" style="display: none;">
+                                <span>Promo Discount</span>
+                                <span class="discount-val" id="checkout-discount-val">-$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span class="shipping-cost">Complimentary (Secure Express)</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>Grand Total</span>
+                                <span class="summary-total" id="checkout-summary-total">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="checkout-actions">
+                            <button type="button" class="btn-text" id="checkout-to-step-2"><i data-lucide="arrow-left"></i> Payment</button>
+                            <button type="submit" class="btn btn-primary" id="place-order-btn">Place Order</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Order Screen -->
+            <div class="checkout-success" id="checkout-success">
+                <div class="success-icon-wrapper">
+                    <div class="success-glow"></div>
+                    <i data-lucide="shield-check" class="success-icon"></i>
+                </div>
+                <h3>Your Signature Awaits</h3>
+                <p>Your order has been registered securely. A confirmation email with express tracking details has been sent to your inbox.</p>
+                <div class="success-details glass-panel">
+                    <p>Order Reference: <strong id="success-ref">#PH-2026-9817</strong></p>
+                    <p>Estimated Delivery: <strong>2-3 Business Days</strong></p>
+                </div>
+                <button class="btn btn-primary" id="success-close-btn">Return to Salon</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript bootstrapping entry point -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
