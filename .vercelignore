@@ -1,0 +1,22 @@
+# Ignore standalone backup project directories (they are already integrated in src/)
+Global Crypto Dashboard/
+Local Service Marketplace/
+Perfume Haven/
+Personal Finance Tracker/
+ScopePilot/
+design-system/
+
+# Ignore local builds, cache and dependency folders
+node_modules/
+dist/
+.next/
+out/
+.vercel/
+.git/
+.agent/
+
+# Ignore large archives and zip files
+**/*.zip
+*.zip
+*.tar.gz
+*.rar
